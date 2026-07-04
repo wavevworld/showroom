@@ -1,0 +1,15 @@
+# DigitalOcean App Platform spec.
+# Rebuilds and redeploys the static site on every push to `main`.
+# Fill in `repo` with your GitHub "owner/name" before creating the app.
+name: akebono-world
+region: fra
+
+static_sites:
+  - name: site
+    github:
+      repo: dkuanyshbaev/showroom
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: Dockerfile
+    # Path to the built assets inside the Docker image's final stage.
+    output_dir: /public

@@ -1,0 +1,3 @@
+# Zola build output — generated on every build.
+/public
+.claude/settings.local.json
