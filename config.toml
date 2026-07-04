@@ -1,7 +1,5 @@
 # Zola configuration.
-# base_url is a placeholder until the DigitalOcean App Platform domain is known;
-# update it once the app is created (it only affects absolute URLs).
-base_url = "https://example.com"
+base_url = "https://seal-app-49qnh.ondigitalocean.app"
 
 title = "music akebono world"
 
