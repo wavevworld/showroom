@@ -99,3 +99,37 @@
 .card-buyout {
   color: #4a6fa5;
 }
+
+// Item page.
+
+.item-prices {
+  gap: 2.5rem;
+  margin: 1.5rem 0;
+
+  dd {
+    font-size: 1.15rem;
+  }
+}
+
+.auction-button {
+  display: inline-block;
+  background: #4a6fa5;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border-radius: 0.5rem;
+  border-bottom: none;
+  margin-bottom: 1rem;
+
+  &:hover {
+    color: #ffffff;
+    background: #3d5d8c;
+  }
+}
+
+.item-gallery img {
+  width: 100%;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}

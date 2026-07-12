@@ -23,7 +23,7 @@
         {% set_global cover = asset %}
       {% endif %}
     {% endfor %}
-    <a class="card" href="{{ item.extra.auction_url }}" target="_blank" rel="noopener">
+    <a class="card" href="{{ item.permalink }}">
       {% if cover %}
       <img class="card-photo" src="{{ get_url(path=cover) }}" alt="{{ item.title }}" loading="lazy">
       {% endif %}

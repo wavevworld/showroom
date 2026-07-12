@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
+{% endblock extra_head %}
+
+{% block content %}
+<article class="post item">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+
+  <dl class="card-prices item-prices">
+    <div>
+      <dt>Current bid</dt>
+      <dd>{{ page.extra.price_current }}</dd>
+    </div>
+    <div>
+      <dt>Buy now</dt>
+      <dd class="card-buyout">{{ page.extra.price_buyout }}</dd>
+    </div>
+  </dl>
+
+  <a class="auction-button" href="{{ page.extra.auction_url }}" target="_blank" rel="noopener">
+    Bid or buy on the auction →
+  </a>
+
+  <div class="post-content">
+    {{ page.content | safe }}
+  </div>
+
+  <div class="item-gallery">
+    {% for asset in page.assets | sort %}
+      {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+      <img src="{{ get_url(path=asset) }}" alt="{{ page.title }}" loading="lazy">
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-back">
+      <a href="{{ get_url(path="@/_index.md") }}">← Back to the showcase</a>
+    </div>
+  </footer>
+</article>
+{% endblock content %}
