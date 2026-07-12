@@ -49,7 +49,7 @@ for slug in "$@"; do
   find "$dst" -maxdepth 1 -type f ! -name index.md ! -name 'thumb.*' -delete
 
   # Redirect the old live URL to the archived page.
-  grep -q '^aliases' "$dst/index.md" \
+  grep -qF "/items/$slug/" "$dst/index.md" \
     || sed -i "/^date = /a aliases = [\"/items/$slug/\"]" "$dst/index.md"
 
   echo "archived: $slug"

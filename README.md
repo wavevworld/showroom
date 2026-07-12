@@ -34,10 +34,13 @@ all images form the gallery on the item page.
 
 ## Weekly cycle
 
-Add a new lot — drop a folder into `content/items/`:
+Add a new lot — drop a folder into `content/items/`. The folder name is
+`<model>-<auction lot number>`: folder names become URLs and must stay unique
+forever, including the sold archive — a repeat model with an already-used name
+fails the build with a path collision.
 
 ```
-content/items/roland-jupiter-8/
+content/items/roland-jupiter-8-70101/
   index.md
   01.jpg        <- cover
   02.jpg
