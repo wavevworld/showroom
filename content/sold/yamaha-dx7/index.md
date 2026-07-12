@@ -1,6 +1,7 @@
 +++
 title = "Yamaha DX7"
 date = 2026-07-07
+aliases = ["/items/yamaha-dx7/"]
 
 [extra]
 price_current = "¥58,000"

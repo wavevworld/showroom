@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
+{% endblock extra_head %}
+
+{% block content %}
+<header class="home-intro">
+  <h1>{{ section.title }}</h1>
+  {{ section.content | safe }}
+  <nav class="home-nav">
+    <a href="{{ get_url(path="@/_index.md") }}">← Back to the showcase</a>
+  </nav>
+</header>
+
+<div class="showroom">
+  <section class="showroom-grid showroom-grid--sold" aria-label="Sold instruments">
+    {% for item in section.pages %}
+    {% set_global cover = "" %}
+    {% for asset in item.assets | sort %}
+      {% if cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+        {% set_global cover = asset %}
+      {% endif %}
+    {% endfor %}
+    <a class="card card--sold" href="{{ item.permalink }}">
+      {% if cover %}
+      <img class="card-photo" src="{{ get_url(path=cover) }}" alt="{{ item.title }}" loading="lazy">
+      {% endif %}
+      <div class="card-body">
+        <h2 class="card-title">{{ item.title }}</h2>
+        <span class="sold-badge">Sold</span>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+</div>
+{% endblock content %}
