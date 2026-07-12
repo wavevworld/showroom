@@ -2,6 +2,10 @@
 base_url = "https://music.akebono.world"
 
 title = "music akebono world"
+description = "Vintage synthesizers from Japanese auctions — a curated selection, updated weekly."
+
+theme = "still"
+compile_sass = true
 
 # Build all pages even without an explicit template fallback.
 [markdown]

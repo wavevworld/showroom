@@ -1,0 +1,11 @@
++++
+title = "Roland TR-808"
+date = 2026-07-07
+
+[extra]
+price_current = "¥720,000"
+price_buyout = "¥880,000"
+auction_url = "https://auction.example.com/lot/70107"
++++
+
+The most famous drum machine ever made. All voices original, trigger outs modded — reversible.

@@ -1,0 +1,11 @@
++++
+title = "Sequential Prophet-5"
+date = 2026-07-09
+
+[extra]
+price_current = "¥520,000"
+price_buyout = "¥640,000"
+auction_url = "https://auction.example.com/lot/70104"
++++
+
+Rev 3.3 with factory MIDI. The first fully programmable polysynth, still the benchmark for analog warmth.

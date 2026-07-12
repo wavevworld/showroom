@@ -1,11 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>music akebono world</title>
-</head>
-<body>
-  <h1>music akebono world</h1>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
+{% endblock extra_head %}
+
+{% block content %}
+<header class="home-intro">
+  <h1>{{ config.title }}</h1>
+  {{ section.content | safe }}
+  <nav class="home-nav">
+    <a href="{{ get_url(path="@/how-to.md") }}">How to buy →</a>
+  </nav>
+</header>
+
+{% set items = get_section(path="items/_index.md") %}
+<div class="showroom">
+  <section class="showroom-grid" aria-label="Synthesizers">
+    {% for item in items.pages %}
+    {% set_global cover = "" %}
+    {% for asset in item.assets | sort %}
+      {% if cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+        {% set_global cover = asset %}
+      {% endif %}
+    {% endfor %}
+    <a class="card" href="{{ item.extra.auction_url }}" target="_blank" rel="noopener">
+      {% if cover %}
+      <img class="card-photo" src="{{ get_url(path=cover) }}" alt="{{ item.title }}" loading="lazy">
+      {% endif %}
+      <div class="card-body">
+        <h2 class="card-title">{{ item.title }}</h2>
+        <p class="card-desc">{{ item.content | striptags | trim }}</p>
+        <dl class="card-prices">
+          <div>
+            <dt>Current bid</dt>
+            <dd>{{ item.extra.price_current }}</dd>
+          </div>
+          <div>
+            <dt>Buy now</dt>
+            <dd class="card-buyout">{{ item.extra.price_buyout }}</dd>
+          </div>
+        </dl>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+</div>
+{% endblock content %}
