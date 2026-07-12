@@ -59,6 +59,25 @@ locally), deletes the original photos, and inserts an `aliases` entry so the old
 
 Then commit and push — DigitalOcean rebuilds the site.
 
+## SEO
+
+- `description` in a lot's front matter is mandatory and must be unique per lot:
+  it becomes the card text, the lead paragraph on the item page, the
+  `<meta name="description">` / OpenGraph description, and the JSON-LD product
+  description. One field feeds them all — never leave it empty.
+- Item pages embed JSON-LD (schema.org `Product`) — an invisible `<script>` block
+  with machine-readable name, photos, prices and availability. Search engines use
+  it to show the price and stock status right in the results. Live lots are marked
+  `InStock`, archived ones `SoldOut`.
+- JSON-LD prices are parsed from the display strings, so keep them exactly in the
+  `¥1,234,567` form — any other format breaks the machine-readable price (the page
+  itself still renders fine).
+- Folder names are URLs and must stay unique forever (see the weekly cycle above);
+  sold lots keep their old URL alive via a redirect, so nothing ever turns into a 404.
+- Canonical URLs, OpenGraph tags, `sitemap.xml` and `robots.txt` are generated
+  automatically (theme + Zola), nothing to maintain.
+- To verify a deployed item page: https://search.google.com/test/rich-results
+
 ## Local preview
 
 No local Zola needed, docker serves it (`--base-url localhost` is required, and
