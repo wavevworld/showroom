@@ -1,5 +1,6 @@
 +++
 title = "How to buy"
+description = "How bidding and buy-now work for the instruments on our showcase, plus shipping and payment basics."
 path = "how-to"
 +++
 

@@ -25,9 +25,12 @@ sold.sh                 archives sold lots (see below)
 ```
 
 A lot's `index.md` carries the prices and the auction link in `[extra]`
-(`price_current`, `price_buyout`, `auction_url` — prices are plain display strings),
-the short description is the page body. Photos are picked up automatically: the first
-image by filename is the card cover, all images form the gallery on the item page.
+(`price_current`, `price_buyout`, `auction_url`). The short description lives in the
+`description` front-matter field — it feeds the card, the item page, the meta/og tags
+and the JSON-LD product markup; the page body is optional longer text for the item
+page. Keep prices in the `¥1,234,567` form so the JSON-LD price parsing stays valid.
+Photos are picked up automatically: the first image by filename is the card cover,
+all images form the gallery on the item page.
 
 ## Weekly cycle
 

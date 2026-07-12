@@ -2,6 +2,31 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
+{% set_global imgs = [] %}
+{% for asset in page.assets | sort %}
+  {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+    {% set_global imgs = imgs | concat(with=get_url(path=asset)) %}
+  {% endif %}
+{% endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ page.title | json_encode() | safe }},
+  "description": {{ page.description | default(value=page.title) | json_encode() | safe }},
+  "image": {{ imgs | json_encode() | safe }},
+  "url": {{ page.permalink | json_encode() | safe }},
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "JPY",
+    "lowPrice": {{ page.extra.price_current | replace(from="¥", to="") | replace(from=",", to="") | trim | json_encode() | safe }},
+    "highPrice": {{ page.extra.price_buyout | replace(from="¥", to="") | replace(from=",", to="") | trim | json_encode() | safe }},
+    "offerCount": 1,
+    "availability": "https://schema.org/InStock",
+    "url": {{ page.permalink | json_encode() | safe }}
+  }
+}
+</script>
 {% endblock extra_head %}
 
 {% block content %}
@@ -26,6 +51,7 @@
   </a>
 
   <div class="post-content">
+    {% if page.description %}<p>{{ page.description }}</p>{% endif %}
     {{ page.content | safe }}
   </div>
 
