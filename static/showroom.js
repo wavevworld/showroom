@@ -1,0 +1,143 @@
+// Catalog search + filters and the item gallery. No dependencies; the site
+// stays fully browsable with JS disabled (filters simply do nothing).
+(function () {
+  "use strict";
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  // --- Catalog: header search + sidebar filters -------------------------
+
+  var grid = $("[data-grid]");
+  var searchForm = $(".search");
+  var searchInput = $(".search-input");
+
+  if (grid) {
+    var cards = $$(".card", grid);
+    var filters = $("[data-filters]");
+    var empty = $("[data-empty]");
+    var minInput = filters && $("[data-min]", filters);
+    var maxInput = filters && $("[data-max]", filters);
+
+    var checkedValues = function (name) {
+      return $$('input[name="' + name + '"]:checked', filters).map(function (i) { return i.value; });
+    };
+
+    var parseNum = function (input) {
+      if (!input || input.value === "") return null;
+      var n = parseInt(input.value, 10);
+      return isNaN(n) ? null : n;
+    };
+
+    var apply = function () {
+      var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      var cats = filters ? checkedValues("category") : [];
+      var brands = filters ? checkedValues("brand") : [];
+      var conds = filters ? checkedValues("condition") : [];
+      var min = parseNum(minInput);
+      var max = parseNum(maxInput);
+      var basisInput = filters && $('input[name="pricebasis"]:checked', filters);
+      var basis = basisInput ? basisInput.value : "all";
+
+      var inRange = function (v) {
+        return (min === null || v >= min) && (max === null || v <= max);
+      };
+
+      var shown = 0;
+      cards.forEach(function (card) {
+        var d = card.dataset;
+        var ok = true;
+        if (q && (d.search || "").toLowerCase().indexOf(q) === -1) ok = false;
+        if (ok && cats.length && cats.indexOf(d.category) === -1) ok = false;
+        if (ok && brands.length && brands.indexOf(d.brand) === -1) ok = false;
+        if (ok && conds.length && conds.indexOf(d.condition) === -1) ok = false;
+        if (ok && (min !== null || max !== null)) {
+          var cur = Number(d.current);
+          var buy = Number(d.buyout);
+          if (basis === "current") ok = inRange(cur);
+          else if (basis === "buyout") ok = inRange(buy);
+          else ok = inRange(cur) || inRange(buy);
+        }
+        card.classList.toggle("is-hidden", !ok);
+        if (ok) shown++;
+      });
+
+      if (empty) empty.hidden = shown > 0;
+    };
+
+    var clearAll = function () {
+      if (filters) {
+        $$("input[type=checkbox]", filters).forEach(function (i) { i.checked = false; });
+        var all = $('input[name="pricebasis"][value="all"]', filters);
+        if (all) all.checked = true;
+        if (minInput) minInput.value = "";
+        if (maxInput) maxInput.value = "";
+      }
+      if (searchInput) searchInput.value = "";
+      apply();
+    };
+
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        apply();
+      });
+    }
+    if (searchInput) searchInput.addEventListener("input", apply);
+    if (filters) {
+      filters.addEventListener("change", apply);
+      var applyBtn = $("[data-apply]", filters);
+      if (applyBtn) applyBtn.addEventListener("click", apply);
+    }
+    $$("[data-clear]").forEach(function (btn) {
+      btn.addEventListener("click", clearAll);
+    });
+
+    // Arriving from a search on another page: /?q=...
+    var q = new URLSearchParams(location.search).get("q");
+    if (q && searchInput) {
+      searchInput.value = q;
+      apply();
+    }
+  }
+
+  // --- Item page: gallery ----------------------------------------------
+
+  var gallery = $("[data-gallery]");
+  if (gallery) {
+    var mainImg = $("[data-gallery-main]", gallery);
+    var thumbs = $$("[data-thumb]", gallery);
+    var counter = $("[data-counter]", gallery);
+    var index = 0;
+
+    var show = function (i) {
+      if (!thumbs.length || !mainImg) return;
+      index = ((i % thumbs.length) + thumbs.length) % thumbs.length;
+      mainImg.src = thumbs[index].dataset.full;
+      thumbs.forEach(function (t, j) {
+        t.classList.toggle("is-active", j === index);
+      });
+      if (counter) counter.textContent = (index + 1) + "/" + thumbs.length;
+    };
+
+    thumbs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i); });
+    });
+    var prev = $("[data-prev]", gallery);
+    var next = $("[data-next]", gallery);
+    if (prev) prev.addEventListener("click", function () { show(index - 1); });
+    if (next) next.addEventListener("click", function () { show(index + 1); });
+  }
+
+  // --- Copy the auction link --------------------------------------------
+
+  $$("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+        btn.classList.add("is-copied");
+        setTimeout(function () { btn.classList.remove("is-copied"); }, 1200);
+      });
+    });
+  });
+})();

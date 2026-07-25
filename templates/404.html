@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="container page-head">
+  <h1>Page not found</h1>
+  <p>This lot may have been sold or moved.</p>
+  <p><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a> · <a href="{{ get_url(path="@/sold/_index.md") }}">Sold archive</a></p>
+</div>
+{% endblock content %}

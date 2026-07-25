@@ -1,49 +1,126 @@
 {% extends "base.html" %}
-
-{% block extra_head %}
-<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
-{% endblock extra_head %}
+{% import "macros.html" as m %}
 
 {% block content %}
-<header class="home-intro">
-  <h1>{{ config.title }}</h1>
-  {{ section.content | safe }}
-  <nav class="home-nav">
-    <a href="{{ get_url(path="@/how-to.md") }}">How to buy →</a>
-    <a href="{{ get_url(path="@/sold/_index.md") }}">Sold archive →</a>
-  </nav>
-</header>
-
+{% set rate = config.extra.jpy_per_usd %}
 {% set items = get_section(path="items/_index.md") %}
-<div class="showroom">
-  <section class="showroom-grid" aria-label="Synthesizers">
-    {% for item in items.pages %}
-    {% set_global cover = "" %}
-    {% for asset in item.assets | sort %}
-      {% if cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
-        {% set_global cover = asset %}
-      {% endif %}
-    {% endfor %}
-    <a class="card" href="{{ item.permalink }}">
-      {% if cover %}
-      <img class="card-photo" src="{{ get_url(path=cover) }}" alt="{{ item.title }}" loading="lazy">
-      {% endif %}
-      <div class="card-body">
-        <h2 class="card-title">{{ item.title }}</h2>
-        <p class="card-desc">{{ item.description }}</p>
-        <dl class="card-prices">
-          <div>
-            <dt>Current bid</dt>
-            <dd>{{ item.extra.price_current }}</dd>
-          </div>
-          <div>
-            <dt>Buy now</dt>
-            <dd class="card-buyout">{{ item.extra.price_buyout }}</dd>
-          </div>
-        </dl>
+
+<section class="hero-wrap container">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Vintage synthesizers<br>from Japanese auctions</h1>
+      {{ section.content | safe }}
+    </div>
+    {% set_global hero_cover = "" %}
+    {% set first_item = items.pages | first %}
+    {% if first_item %}
+      {% for asset in first_item.assets | sort %}
+        {% if hero_cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+          {% set_global hero_cover = asset %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if hero_cover %}
+    <img class="hero-photo" src="{{ get_url(path=hero_cover) }}" alt="" aria-hidden="true">
+    {% endif %}
+  </div>
+</section>
+
+{% set_global cats = [] %}
+{% set_global brands = [] %}
+{% for it in items.pages %}
+  {% if it.extra.category and it.extra.category not in cats %}
+    {% set_global cats = cats | concat(with=it.extra.category) %}
+  {% endif %}
+  {% if it.extra.brand and it.extra.brand not in brands %}
+    {% set_global brands = brands | concat(with=it.extra.brand) %}
+  {% endif %}
+{% endfor %}
+
+<div class="container catalog">
+  <aside class="filters" data-filters>
+    <div class="filters-head">
+      <h2><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters</h2>
+      <button class="clear-btn" data-clear type="button">Clear all</button>
+    </div>
+
+    <fieldset class="fgroup">
+      <legend>Category</legend>
+      {% for c in cats | sort %}
+      <label class="check"><input type="checkbox" name="category" value="{{ c }}"><span>{{ c }}</span></label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset class="fgroup">
+      <legend>Brand</legend>
+      {% for b in brands | sort %}
+      <label class="check"><input type="checkbox" name="brand" value="{{ b }}"><span>{{ b }}</span></label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset class="fgroup">
+      <legend>Price</legend>
+      <div class="price-range">
+        <input type="number" inputmode="numeric" min="0" placeholder="Min" data-min aria-label="Minimum price, yen">
+        <span class="price-range-sep">–</span>
+        <input type="number" inputmode="numeric" min="0" placeholder="Max" data-max aria-label="Maximum price, yen">
       </div>
-    </a>
-    {% endfor %}
-  </section>
+      <label class="check check--radio"><input type="radio" name="pricebasis" value="all" checked><span>Show all</span></label>
+      <label class="check check--radio"><input type="radio" name="pricebasis" value="current"><span>Current bid</span></label>
+      <label class="check check--radio"><input type="radio" name="pricebasis" value="buyout"><span>Buy it now</span></label>
+      <button class="btn btn--primary btn--apply" data-apply type="button">Apply</button>
+    </fieldset>
+
+    <fieldset class="fgroup">
+      <legend>Condition</legend>
+      <label class="check"><input type="checkbox" name="condition" value="new"><span>New</span></label>
+      <label class="check"><input type="checkbox" name="condition" value="used"><span>Used</span></label>
+    </fieldset>
+  </aside>
+
+  <div class="catalog-main">
+    <section class="grid" data-grid aria-label="Synthesizers">
+      {% for it in items.pages %}
+      {% set_global cover = "" %}
+      {% for asset in it.assets | sort %}
+        {% if cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+          {% set_global cover = asset %}
+        {% endif %}
+      {% endfor %}
+      {% set cond = it.extra.condition | default(value="used") %}
+      {% set cur = it.extra.price_current | replace(from="¥", to="") | replace(from=",", to="") | trim | int %}
+      {% set buy = it.extra.price_buyout | replace(from="¥", to="") | replace(from=",", to="") | trim | int %}
+      <a class="card" href="{{ it.permalink }}"
+         data-brand="{{ it.extra.brand | default(value='') }}"
+         data-category="{{ it.extra.category | default(value='') }}"
+         data-condition="{{ cond }}"
+         data-current="{{ cur }}"
+         data-buyout="{{ buy }}"
+         data-search="{{ it.title }} {{ it.extra.brand | default(value='') }} {{ it.extra.category | default(value='') }} {{ it.description | default(value='') }}">
+        {% if cover %}
+        <div class="card-media"><img src="{{ get_url(path=cover) }}" alt="{{ it.title }}" loading="lazy"></div>
+        {% endif %}
+        <div class="card-body">
+          <span class="badge badge--{{ cond }}">{% if cond == "new" %}New{% else %}Used{% endif %}</span>
+          <h2 class="card-title">{{ it.title }}</h2>
+          <p class="card-desc">{{ it.description }}</p>
+          <div class="card-price">
+            <p class="card-label">Current bid</p>
+            <p class="price price--bid">{{ it.extra.price_current }}</p>
+          </div>
+          <div class="card-price">
+            <p class="card-label">Buy it now for</p>
+            <p class="price price--buy">{{ it.extra.price_buyout }} <span class="price-usd">≈ ${{ m::usd(jpy=buy, rate=rate) }}</span></p>
+          </div>
+          <div class="card-meta">
+            <span class="meta"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5.5 18.5 11M10.5 8 16 13.5M14 7l-6.5 6.5M4 20h9"/><path d="m7.5 10.5 6 6"/></svg> {{ it.extra.bids | default(value=0) }}</span>
+            <span class="meta"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg> {{ it.extra.time_left | default(value="") }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+    <p class="grid-empty" data-empty hidden>No instruments match your filters. <button class="clear-btn" data-clear type="button">Clear all</button></p>
+  </div>
 </div>
 {% endblock content %}

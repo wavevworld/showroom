@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
 {% set_global imgs = [] %}
 {% for asset in page.assets | sort %}
   {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
@@ -30,40 +29,46 @@
 {% endblock extra_head %}
 
 {% block content %}
-<article class="post item">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <span class="sold-badge">Sold</span>
-  </header>
+{% set_global imgs = [] %}
+{% for asset in page.assets | sort %}
+  {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+    {% set_global imgs = imgs | concat(with=get_url(path=asset)) %}
+  {% endif %}
+{% endfor %}
 
-  <dl class="card-prices item-prices">
-    <div>
-      <dt>Last bid</dt>
-      <dd>{{ page.extra.price_current }}</dd>
-    </div>
-    <div>
-      <dt>Buy-now price</dt>
-      <dd>{{ page.extra.price_buyout }}</dd>
-    </div>
-  </dl>
+<div class="container item-page">
+  <p class="breadcrumb"><a href="{{ get_url(path="@/sold/_index.md") }}">← Back to the sold archive</a></p>
 
-  <div class="post-content">
+  <div class="item-layout">
+    <div class="gallery gallery--sold">
+      {% if imgs %}
+      <div class="gallery-main">
+        <img src="{{ imgs | first }}" alt="{{ page.title }}">
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="buybox">
+      <div class="buybox-head">
+        <h1>{{ page.title }}</h1>
+      </div>
+
+      <p><span class="badge badge--sold">Sold</span></p>
+
+      <p class="card-label">Last bid</p>
+      <p class="price price--lg">{{ page.extra.price_current }}</p>
+
+      <p class="card-label">Buy-now price</p>
+      <p class="price price--lg">{{ page.extra.price_buyout }}</p>
+
+      <a class="btn btn--primary btn--cta" href="{{ get_url(path="@/_index.md") }}">See what's live now</a>
+    </aside>
+  </div>
+
+  <section class="item-desc">
+    <h2>Product description</h2>
     {% if page.description %}<p>{{ page.description }}</p>{% endif %}
     {{ page.content | safe }}
-  </div>
-
-  <div class="item-gallery">
-    {% for asset in page.assets | sort %}
-      {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
-      <img src="{{ get_url(path=asset) }}" alt="{{ page.title }}" loading="lazy">
-      {% endif %}
-    {% endfor %}
-  </div>
-
-  <footer class="post-footer">
-    <div class="post-back">
-      <a href="{{ get_url(path="@/sold/_index.md") }}">← Back to the sold archive</a>
-    </div>
-  </footer>
-</article>
+  </section>
+</div>
 {% endblock content %}

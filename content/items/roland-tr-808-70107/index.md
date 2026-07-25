@@ -7,4 +7,9 @@ date = 2026-07-07
 price_current = "¥720,000"
 price_buyout = "¥880,000"
 auction_url = "https://auction.example.com/lot/70107"
+brand = "Roland"
+category = "Drum Machines"
+condition = "used"
+bids = 2
+time_left = "3 days"
 +++

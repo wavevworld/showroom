@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="{{ config.default_language | default(value="en") }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    {% if page %}
+      {% set current_title = page.title | default(value=config.title) %}
+      {% if current_title == config.title %}
+        {% set page_title = config.title %}
+      {% else %}
+        {% set page_title = current_title ~ " | " ~ config.title %}
+      {% endif %}
+      {% if page.description %}
+        {% set page_description = page.description | striptags | trim %}
+      {% elif config.description %}
+        {% set page_description = config.description | striptags | trim %}
+      {% else %}
+        {% set page_description = config.title %}
+      {% endif %}
+      {% set page_url = page.permalink %}
+    {% elif section %}
+      {% set current_title = section.title | default(value=config.title) %}
+      {% if current_title == config.title %}
+        {% set page_title = config.title %}
+      {% else %}
+        {% set page_title = current_title ~ " | " ~ config.title %}
+      {% endif %}
+      {% if section.description %}
+        {% set page_description = section.description | striptags | trim %}
+      {% elif config.description %}
+        {% set page_description = config.description | striptags | trim %}
+      {% else %}
+        {% set page_description = config.title %}
+      {% endif %}
+      {% set page_url = section.permalink %}
+    {% else %}
+      {% set page_title = config.title %}
+      {% if config.description %}
+        {% set page_description = config.description | striptags | trim %}
+      {% else %}
+        {% set page_description = config.title %}
+      {% endif %}
+      {% set page_url = config.base_url %}
+    {% endif %}
+
+    <title>{% block title %}{{ page_title }}{% endblock title %}</title>
+    <meta name="description" content="{{ page_description }}">
+    <link rel="canonical" href="{{ page_url }}">
+
+    <meta property="og:site_name" content="{{ config.title }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{{ page_url }}">
+    <meta property="og:type" content="{% if page %}article{% else %}website{% endif %}">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+
+    <link rel="stylesheet" href="{{ get_url(path="main.css", trailing_slash=false) }}">
+    <script src="{{ get_url(path="showroom.js", trailing_slash=false) }}" defer></script>
+
+    {% block extra_head %}{% endblock extra_head %}
+  </head>
+
+  <body>
+    <div class="announce">
+      <div class="container">
+        Want to know how it works? <a href="{{ get_url(path="@/how-to.md") }}">Learn more</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="{{ get_url(path="/") }}">AKEBONO<span class="logo-kanji">曙</span><span class="logo-shop">SHOP</span></a>
+
+        <form class="search" action="{{ get_url(path="/") }}" method="get" role="search">
+          <input class="search-input" type="search" name="q" placeholder="What are you looking for?" aria-label="Search the catalog" autocomplete="off">
+          <button class="search-btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 21 21"/></svg>
+          </button>
+        </form>
+
+        <div class="header-tools">
+          <button class="tool stub" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+            <span>Watchlist</span>
+          </button>
+          <button class="tool stub" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v9"/></svg>
+            <span>Shipping calculator</span>
+          </button>
+          {% set usd_per_1000 = 1000 / config.extra.jpy_per_usd %}
+          <span class="fx">🇯🇵 1000 JPY <span class="fx-approx">≈</span> 🇺🇸 {{ usd_per_1000 | round(method="common", precision=2) }} USD</span>
+          <button class="fx-cur stub" type="button">USD <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock content %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <span class="logo">AKEBONO<span class="logo-kanji">曙</span><span class="logo-shop">SHOP</span></span>
+          <button class="discord-btn stub" type="button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19 5.5A16 16 0 0 0 15.2 4l-.5 1a13 13 0 0 0-5.4 0L8.8 4A16 16 0 0 0 5 5.5C2.7 9 2.1 12.4 2.4 15.7A16 16 0 0 0 7.1 18l1-1.6a9 9 0 0 1-1.6-.8l.4-.3a11.5 11.5 0 0 0 10.2 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a16 16 0 0 0 4.7-2.3c.4-3.9-.6-7.3-2.6-10.2ZM9.3 13.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm5.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+            Join our Discord
+          </button>
+          <p class="follow">Follow us</p>
+          <div class="socials">
+            <button class="social stub" type="button" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+            <button class="social stub" type="button" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.2 0-1-.1-1.9-.1-2 0-3.4 1.2-3.4 3.5V11H8.7v3h2.4v7Z"/></svg></button>
+            <button class="social stub" type="button" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 4.5 19.5 19.5M19.5 4.5 4.5 19.5"/></svg></button>
+            <button class="social stub" type="button" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21.5 7.2a2.8 2.8 0 0 0-2-2C17.7 4.7 12 4.7 12 4.7s-5.7 0-7.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12c0 1.6.2 3.2.5 4.8a2.8 2.8 0 0 0 2 2c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a2.8 2.8 0 0 0 2-2c.3-1.6.5-3.2.5-4.8s-.2-3.2-.5-4.8ZM10 15.5v-7l6 3.5Z"/></svg></button>
+            <button class="social stub" type="button" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14.5 3h2.6c.2 1.8 1.3 3.2 3.4 3.5v2.7c-1.3 0-2.5-.4-3.5-1.1v6.2c0 3.8-2.6 6.2-6 6.2A5.6 5.6 0 0 1 5.5 15c0-3.3 2.7-5.7 6.1-5.5v2.8c-1.8-.3-3.3.8-3.3 2.6a2.8 2.8 0 0 0 2.8 2.9c1.8 0 3-1.3 3-3.2Z"/></svg></button>
+            <button class="social stub" type="button" aria-label="Reddit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="14" rx="8" ry="5.5"/><circle cx="18.5" cy="5" r="1.5"/><path d="M12 8.5c0-2.5 1.5-3.5 4.5-3.5" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r="1" fill="currentColor" stroke="none"/><path d="M9.5 16.5c1.6 1 3.4 1 5 0" stroke-linecap="round"/></svg></button>
+            <button class="social stub" type="button" aria-label="Telegram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 4 3 11.3l5.2 1.6L9.7 19l2.9-3.5 4.6 3.3L21 4ZM8.9 12.6l8-5.4-6.3 6.2-.3 3-1.4-3.8Z"/></svg></button>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Shop">
+          <h3>Shop</h3>
+          <a href="{{ get_url(path="@/how-to.md") }}">How it works</a>
+          <a href="{{ get_url(path="/") }}">Catalog</a>
+          <a href="{{ get_url(path="@/sold/_index.md") }}">Sold archive</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company">
+          <h3>Company</h3>
+          <a href="https://akebono.world" rel="noopener">akebono.world</a>
+        </nav>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 AKEBONO SHOP. Toyama, Japan.</p>
+        <div class="paybadges" aria-hidden="true">
+          <span class="pay pay--visa">VISA</span>
+          <span class="pay pay--mc"><i></i><i></i></span>
+          <span class="pay pay--pp">PayPal</span>
+          <span class="pay pay--stripe">stripe</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

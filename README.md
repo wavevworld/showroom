@@ -7,9 +7,11 @@ auction lot on the main company site.
 
 ## Stack
 
-- [Zola](https://www.getzola.org) v0.22.1 (pinned in the Dockerfile), theme
-  [still](https://github.com/wjianbo/zola-theme-still) vendored in `themes/still`
-  (never edited — customized only by overriding templates at the site level)
+- [Zola](https://www.getzola.org) v0.22.1 (pinned in the Dockerfile), no theme —
+  fully custom templates and styles (AKEBONO SHOP design, Inter self-hosted)
+- Client-side search, catalog filters and the item gallery are a single
+  dependency-free script (`static/showroom.js`); everything degrades gracefully
+  without JS
 - DigitalOcean App Platform, static site built from the Dockerfile;
   push to `main` → auto build & deploy
 
@@ -19,14 +21,22 @@ auction lot on the main company site.
 content/items/<slug>/   live lot: index.md + photos (01.jpg, 02.jpg, ...)
 content/sold/<slug>/    archived lot: index.md + thumb.jpg
 content/how-to.md       buying instructions page
-templates/              site-level templates (override the theme)
-sass/showroom.scss      showcase styles on top of the theme
+templates/              all templates (base, catalog, item, sold, page, 404)
+sass/main.scss          the whole design; palette variables at the top
+static/fonts/           Inter TTFs (@font-face, self-hosted)
+static/showroom.js      search + filters + gallery, vanilla JS
 sold.sh                 archives sold lots (see below)
 ```
 
-A lot's `index.md` carries the prices and the auction link in `[extra]`
-(`price_current`, `price_buyout`, `auction_url`). The short description lives in the
-`description` front-matter field — it feeds the card, the item page, the meta/og tags
+A lot's `index.md` carries the lot data in `[extra]`: `price_current`,
+`price_buyout`, `auction_url`, plus `brand`, `category`, `condition`
+(`"new"`/`"used"`), `bids` and `time_left` (e.g. `"2 days"`). Brand and category
+feed the sidebar filters (the lists are generated from the actual lots, so a new
+value shows up automatically); condition renders the card badge; bids and
+time_left are shown as-is and go stale between updates — refresh them together
+with the prices. The `≈ $` prices and the header currency plaque are computed at
+build time from `extra.jpy_per_usd` in `config.toml` — nudge the rate when it
+drifts. The short description lives in the `description` front-matter field — it feeds the card, the item page, the meta/og tags
 and the JSON-LD product markup; the page body is optional longer text for the item
 page. Keep prices in the `¥1,234,567` form so the JSON-LD price parsing stays valid.
 Photos are picked up automatically: the first image by filename is the card cover,
@@ -75,7 +85,10 @@ Then commit and push — DigitalOcean rebuilds the site.
 - Folder names are URLs and must stay unique forever (see the weekly cycle above);
   sold lots keep their old URL alive via a redirect, so nothing ever turns into a 404.
 - Canonical URLs, OpenGraph tags, `sitemap.xml` and `robots.txt` are generated
-  automatically (theme + Zola), nothing to maintain.
+  automatically (Zola + `templates/base.html`), nothing to maintain.
+- The footer links only to pages that exist; Watchlist, Shipping calculator, the
+  currency selector, the socials and “Ask a question” are visual stubs waiting
+  for real destinations.
 - To verify a deployed item page: https://search.google.com/test/rich-results
 
 ## Local preview

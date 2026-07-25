@@ -7,4 +7,9 @@ date = 2026-07-06
 price_current = "¥145,000"
 price_buyout = "¥185,000"
 auction_url = "https://auction.example.com/lot/70110"
+brand = "Korg"
+category = "Synths, Keyboards"
+condition = "new"
+bids = 1
+time_left = "7 days"
 +++

@@ -7,4 +7,9 @@ date = 2026-07-10
 price_current = "¥1,280,000"
 price_buyout = "¥1,650,000"
 auction_url = "https://auction.example.com/lot/70101"
+brand = "Roland"
+category = "Synths, Keyboards"
+condition = "new"
+bids = 1
+time_left = "2 days"
 +++

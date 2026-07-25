@@ -4,8 +4,11 @@ base_url = "https://music.akebono.world"
 title = "music akebono world"
 description = "Vintage synthesizers from Japanese auctions — a curated selection, updated weekly."
 
-theme = "still"
 compile_sass = true
 
 # Build all pages even without an explicit template fallback.
 [markdown]
+
+[extra]
+# JPY per 1 USD; drives the header plaque and the ≈$ prices.
+jpy_per_usd = 162

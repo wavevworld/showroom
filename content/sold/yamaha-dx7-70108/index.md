@@ -8,4 +8,7 @@ aliases = ["/items/yamaha-dx7/"]
 price_current = "¥58,000"
 price_buyout = "¥78,000"
 auction_url = "https://auction.example.com/lot/70108"
+brand = "Yamaha"
+category = "Synths, Keyboards"
+condition = "used"
 +++

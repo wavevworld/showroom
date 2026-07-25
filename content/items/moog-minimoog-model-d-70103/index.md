@@ -7,4 +7,9 @@ date = 2026-07-09
 price_current = "¥680,000"
 price_buyout = "¥850,000"
 auction_url = "https://auction.example.com/lot/70103"
+brand = "Moog"
+category = "Synths, Keyboards"
+condition = "used"
+bids = 4
+time_left = "4 days"
 +++

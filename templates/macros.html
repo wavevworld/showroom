@@ -1,0 +1,14 @@
+{# Approximate USD price from a JPY amount, using the rate from config.
+   Whole dollars, comma-separated thousands (covers up to $999,999). #}
+{% macro usd(jpy, rate) %}
+{%- set d = jpy / rate -%}
+{%- set d = d | round -%}
+{%- set d = d | int -%}
+{%- if d >= 1000 -%}
+  {%- set r = d % 1000 -%}
+  {%- set k = (d - r) / 1000 -%}
+  {{- k | int -}},{%- if r < 10 -%}00{{ r }}{%- elif r < 100 -%}0{{ r }}{%- else -%}{{ r }}{%- endif -%}
+{%- else -%}
+  {{- d -}}
+{%- endif -%}
+{% endmacro usd %}

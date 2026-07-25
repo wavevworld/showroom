@@ -1,7 +1,7 @@
 {% extends "base.html" %}
+{% import "macros.html" as m %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
 {% set_global imgs = [] %}
 {% for asset in page.assets | sort %}
   {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
@@ -30,43 +30,79 @@
 {% endblock extra_head %}
 
 {% block content %}
-<article class="post item">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-  </header>
+{% set rate = config.extra.jpy_per_usd %}
+{% set cond = page.extra.condition | default(value="used") %}
+{% set buy = page.extra.price_buyout | replace(from="¥", to="") | replace(from=",", to="") | trim | int %}
+{% set_global imgs = [] %}
+{% for asset in page.assets | sort %}
+  {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
+    {% set_global imgs = imgs | concat(with=get_url(path=asset)) %}
+  {% endif %}
+{% endfor %}
 
-  <dl class="card-prices item-prices">
-    <div>
-      <dt>Current bid</dt>
-      <dd>{{ page.extra.price_current }}</dd>
+<div class="container item-page">
+  <p class="breadcrumb"><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a></p>
+
+  <div class="item-layout">
+    <div class="gallery" data-gallery>
+      <div class="gallery-thumbs">
+        {% for img in imgs %}
+        <button class="thumb{% if loop.first %} is-active{% endif %}" type="button" data-thumb data-full="{{ img }}" aria-label="Photo {{ loop.index }}">
+          <img src="{{ img }}" alt="" loading="lazy">
+        </button>
+        {% endfor %}
+      </div>
+      <div class="gallery-main">
+        {% if imgs %}
+        <img data-gallery-main src="{{ imgs | first }}" alt="{{ page.title }}">
+        {% endif %}
+        {% if imgs | length > 1 %}
+        <button class="gallery-arrow gallery-arrow--prev" data-prev type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+        <button class="gallery-arrow gallery-arrow--next" data-next type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+        {% endif %}
+        <span class="gallery-counter" data-counter>1/{{ imgs | length }}</span>
+      </div>
     </div>
-    <div>
-      <dt>Buy now</dt>
-      <dd class="card-buyout">{{ page.extra.price_buyout }}</dd>
-    </div>
-  </dl>
 
-  <a class="auction-button" href="{{ page.extra.auction_url }}" target="_blank" rel="noopener">
-    Bid or buy on the auction →
-  </a>
+    <aside class="buybox">
+      <div class="buybox-head">
+        <h1>{{ page.title }}</h1>
+        <button class="buybox-fav stub" type="button" aria-label="Add to watchlist"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
+      </div>
 
-  <div class="post-content">
+      <p class="card-label">Condition</p>
+      <p><span class="badge badge--{{ cond }}">{% if cond == "new" %}New{% else %}Used{% endif %}</span></p>
+
+      <p class="card-label">Current bid</p>
+      <p class="price price--bid price--lg">{{ page.extra.price_current }}</p>
+
+      <p class="card-label">Buy it now for</p>
+      <p class="price price--buy price--lg">{{ page.extra.price_buyout }} <span class="price-usd">≈ ${{ m::usd(jpy=buy, rate=rate) }}</span></p>
+
+      <div class="card-meta">
+        <span class="meta"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5.5 18.5 11M10.5 8 16 13.5M14 7l-6.5 6.5M4 20h9"/><path d="m7.5 10.5 6 6"/></svg> {{ page.extra.bids | default(value=0) }}</span>
+        <span class="meta"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg> {{ page.extra.time_left | default(value="") }}</span>
+      </div>
+
+      <p class="card-label">Item link:</p>
+      <p class="item-link">
+        <a href="{{ page.extra.auction_url }}" target="_blank" rel="noopener">{{ page.extra.auction_url }}</a>
+        <button class="copy-btn" type="button" data-copy="{{ page.extra.auction_url }}" aria-label="Copy link"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg></button>
+      </p>
+
+      <a class="btn btn--primary btn--cta" href="{{ page.extra.auction_url }}" target="_blank" rel="noopener">Bid or buy on the auction</a>
+
+      <div class="buybox-pills">
+        <a class="pill" href="{{ get_url(path="@/how-to.md") }}#shipping-and-payment"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v9"/></svg> Cost of shipping</a>
+        <button class="pill stub" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg> Ask a question</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="item-desc">
+    <h2>Product description</h2>
     {% if page.description %}<p>{{ page.description }}</p>{% endif %}
     {{ page.content | safe }}
-  </div>
-
-  <div class="item-gallery">
-    {% for asset in page.assets | sort %}
-      {% if asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
-      <img src="{{ get_url(path=asset) }}" alt="{{ page.title }}" loading="lazy">
-      {% endif %}
-    {% endfor %}
-  </div>
-
-  <footer class="post-footer">
-    <div class="post-back">
-      <a href="{{ get_url(path="@/_index.md") }}">← Back to the showcase</a>
-    </div>
-  </footer>
-</article>
+  </section>
+</div>
 {% endblock content %}

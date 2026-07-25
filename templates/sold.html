@@ -1,34 +1,29 @@
 {% extends "base.html" %}
 
-{% block extra_head %}
-<link rel="stylesheet" href="{{ get_url(path="showroom.css", trailing_slash=false) }}">
-{% endblock extra_head %}
-
 {% block content %}
-<header class="home-intro">
+<div class="container page-head">
+  <p class="breadcrumb"><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a></p>
   <h1>{{ section.title }}</h1>
   {{ section.content | safe }}
-  <nav class="home-nav">
-    <a href="{{ get_url(path="@/_index.md") }}">← Back to the showcase</a>
-  </nav>
-</header>
+</div>
 
-<div class="showroom">
-  <section class="showroom-grid showroom-grid--sold" aria-label="Sold instruments">
-    {% for item in section.pages %}
+<div class="container">
+  <section class="grid grid--sold" aria-label="Sold instruments">
+    {% for it in section.pages %}
     {% set_global cover = "" %}
-    {% for asset in item.assets | sort %}
+    {% for asset in it.assets | sort %}
       {% if cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}
         {% set_global cover = asset %}
       {% endif %}
     {% endfor %}
-    <a class="card card--sold" href="{{ item.permalink }}">
+    <a class="card card--sold" href="{{ it.permalink }}">
       {% if cover %}
-      <img class="card-photo" src="{{ get_url(path=cover) }}" alt="{{ item.title }}" loading="lazy">
+      <div class="card-media"><img src="{{ get_url(path=cover) }}" alt="{{ it.title }}" loading="lazy"></div>
       {% endif %}
       <div class="card-body">
-        <h2 class="card-title">{{ item.title }}</h2>
-        <span class="sold-badge">Sold</span>
+        <span class="badge badge--sold">Sold</span>
+        <h2 class="card-title">{{ it.title }}</h2>
+        <p class="card-desc">{{ it.description }}</p>
       </div>
     </a>
     {% endfor %}
