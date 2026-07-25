@@ -195,6 +195,7 @@ main {
   color: #fff;
   font: inherit;
   font-size: 13px;
+  text-decoration: none;
   white-space: nowrap;
 
   span {
@@ -689,19 +690,6 @@ main {
   }
 }
 
-.buybox-fav {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: var(--card);
-  color: var(--navy);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .buybox .card-label {
   margin: 14px 0 3px;
   font-size: 12px;
@@ -828,6 +816,282 @@ main {
 
   a {
     color: var(--blue);
+  }
+}
+
+// Shipping calculator (form only for now; estimates arrive with the calc script).
+
+.calc {
+  max-width: 640px;
+  margin: 0 0 80px;
+}
+
+.calc-notice {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  background: #fef2ea;
+  color: #ec6f2d;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+
+  svg {
+    flex: none;
+    margin-top: 2px;
+  }
+}
+
+.calc-label {
+  margin: 26px 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--muted);
+  }
+
+  &.is-active {
+    border-color: var(--navy);
+    box-shadow: inset 0 0 0 1px var(--navy);
+  }
+}
+
+.calc-h,
+.calc-sect-head h2 {
+  margin: 30px 0 12px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.calc-sect-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+.add-item {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--blue);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.calc-row {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.calc-row--2 {
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.calc-row--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  background: #ededed;
+  border-radius: 8px;
+  padding: 0 12px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    padding: 11px 0;
+    font: inherit;
+    font-size: 14px;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .unit {
+    color: var(--muted);
+    font-size: 13px;
+    margin-left: 8px;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--blue);
+  }
+}
+
+.field-select {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #ededed;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 14px;
+
+  &:focus {
+    outline: 2px solid var(--blue);
+  }
+}
+
+.fee {
+  background: var(--card);
+  border-radius: 12px;
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 800;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .fee-chev {
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+
+  &[open] .fee-chev {
+    transform: rotate(180deg);
+  }
+}
+
+.fee-body {
+  padding: 0 16px 14px;
+
+  p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #333c45;
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+}
+
+.privnote {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  background: #fbffee;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    margin: 2px 0 0;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--blue);
+  }
+}
+
+.addon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.addon-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--blue);
+  }
+}
+
+.addon-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate {
+  background: #e1e3e5;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+
+.est-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(1, 21, 40, 0.08);
+  font-size: 14px;
+
+  span:last-child {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.est-row--total {
+  border-bottom: none;
+  padding: 18px 0 12px;
+  font-weight: 800;
+
+  span:last-child {
+    font-size: 22px;
+    font-weight: 900;
   }
 }
 

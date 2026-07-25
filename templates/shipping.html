@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container page-head">
+  <p class="breadcrumb"><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a></p>
+  <h1>{{ page.title }}</h1>
+</div>
+
+<div class="container">
+  {# Form only for now — the estimate is computed by a script that lands later.
+     data-est hooks mark where the numbers go. #}
+  <form class="calc" data-calc>
+    <p class="calc-notice">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13" stroke-linecap="round"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>
+      This calculator is designed to provide you with an estimate for international
+      shipping fees. Customs clearance fee are not included.
+    </p>
+
+    <p class="calc-label">Try an example</p>
+    <div class="chips">
+      <button type="button" class="chip is-active stub">Roland Juno-6</button>
+      <button type="button" class="chip stub">Roland SH-101</button>
+      <button type="button" class="chip stub">KORG MS-20 Mini</button>
+      <button type="button" class="chip stub">Boss FX pedal</button>
+    </div>
+
+    <div class="calc-sect-head">
+      <h2>Item</h2>
+      <button type="button" class="add-item stub">+ Add item</button>
+    </div>
+    <div class="calc-row calc-row--2">
+      <label class="field"><input type="text" inputmode="decimal" name="price" value="720,000.00" aria-label="Item price, yen"><span class="unit">¥</span></label>
+      <label class="field"><input type="text" inputmode="decimal" name="weight" value="14" aria-label="Weight, kilograms"><span class="unit">kg</span></label>
+    </div>
+    <div class="calc-row calc-row--3">
+      <label class="field"><input type="text" inputmode="decimal" name="length" value="99.5" aria-label="Length, centimeters"><span class="unit">cm</span></label>
+      <label class="field"><input type="text" inputmode="decimal" name="width" value="31" aria-label="Width, centimeters"><span class="unit">cm</span></label>
+      <label class="field"><input type="text" inputmode="decimal" name="height" value="11" aria-label="Height, centimeters"><span class="unit">cm</span></label>
+    </div>
+
+    <h2 class="calc-h">Destination</h2>
+    <div class="calc-row">
+      <select class="field-select" name="country" aria-label="Country">
+        <option selected>United States</option>
+        <option>Canada</option>
+        <option>United Kingdom</option>
+        <option>Germany</option>
+        <option>France</option>
+        <option>Netherlands</option>
+        <option>Australia</option>
+        <option>South Korea</option>
+      </select>
+    </div>
+    <div class="calc-row calc-row--2">
+      <label class="field"><input type="text" name="city" value="Seattle" aria-label="City"></label>
+      <label class="field"><input type="text" name="zip" value="98101" aria-label="Postal code"></label>
+    </div>
+
+    <h2 class="calc-h">Service fee</h2>
+    <details class="fee" open>
+      <summary>
+        <span class="fee-rate">10%</span>
+        <svg class="fee-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="fee-body">
+        <p>What's included:</p>
+        <ul>
+          <li>Purchasing items on your behalf from Japanese auctions and online stores.</li>
+          <li>Receiving and processing items at the warehouse in Japan.</li>
+          <li>Basic order verification (checking that the correct item was received).</li>
+          <li>Free warehouse storage for a limited period.</li>
+          <li>Package consolidation (combining multiple orders into a single shipment).</li>
+          <li>Standard repacking for international shipping.</li>
+          <li>Preparation of shipping documents and export processing.</li>
+          <li>Customer support throughout the purchasing and shipping process.</li>
+        </ul>
+      </div>
+    </details>
+
+    <label class="privnote">
+      <input type="checkbox" name="private_seller" checked>
+      <span><strong>Auction lot from a private seller.</strong> Adds additional
+      <strong>10% surcharge</strong> on the current tariff. Store purchases don't have it.</span>
+    </label>
+
+    <h2 class="calc-h">Packing addons</h2>
+    <div class="addons">
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="1000"> Reinforced cardboard</span><span class="addon-price">¥1,000</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="1000"> Stretch-film wrap</span><span class="addon-price">¥1,000</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="2000" checked> Video inspection</span><span class="addon-price">¥2,000</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="500" checked> Photo report</span><span class="addon-price">¥500</span></label>
+    </div>
+
+    <h2 class="calc-h">Estimated shipping cost</h2>
+    <div class="estimate">
+      <div class="est-row"><span>EMS shipping</span><span data-est="ems">—</span></div>
+      <div class="est-row"><span>Service fee</span><span data-est="fee">—</span></div>
+      <div class="est-row"><span>Auction surcharge</span><span data-est="surcharge">—</span></div>
+      <div class="est-row"><span>Packing addons</span><span data-est="addons">—</span></div>
+      <div class="est-row est-row--total"><span>Total</span><span data-est="total">—</span></div>
+    </div>
+  </form>
+</div>
+{% endblock content %}

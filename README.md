@@ -86,9 +86,11 @@ Then commit and push — DigitalOcean rebuilds the site.
   sold lots keep their old URL alive via a redirect, so nothing ever turns into a 404.
 - Canonical URLs, OpenGraph tags, `sitemap.xml` and `robots.txt` are generated
   automatically (Zola + `templates/base.html`), nothing to maintain.
-- The footer links only to pages that exist; Watchlist, Shipping calculator, the
-  currency selector, the socials and “Ask a question” are visual stubs waiting
-  for real destinations.
+- The footer links only to pages that exist; the currency selector, the socials
+  and “Ask a question” are visual stubs waiting for real destinations. The
+  shipping calculator (`/shipping/`, `templates/shipping.html`) is form-only for
+  now: the example chips and “+ Add item” are stubs, the estimate shows dashes —
+  the calc script fills the `data-est` slots when it lands.
 - To verify a deployed item page: https://search.google.com/test/rich-results
 
 ## Local preview
