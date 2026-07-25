@@ -1123,7 +1123,7 @@ main {
 }
 
 .discord-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 9px;
   border: none;
@@ -1134,6 +1134,7 @@ main {
   font: inherit;
   font-size: 14px;
   font-weight: 600;
+  text-decoration: none;
   margin-bottom: 24px;
 
   &:hover {
@@ -1153,6 +1154,7 @@ main {
 }
 
 .social {
+  display: inline-flex;
   background: none;
   border: none;
   padding: 0;
