@@ -1,0 +1,27 @@
++++
+title = "Roland Juno-60"
+description = "Roland's 1982 classic — six DCO voices through the legendary Juno chorus, 61 keys. Every key sound-tested, all controls responsive."
+date = 2026-07-29
+
+[extra]
+price_current = "¥360,581"
+price_buyout = "¥360,581"
+auction_url = ""
+source_url = "https://jp.mercari.com/item/m15718625254"
+brand = "Roland"
+category = "Synths, Keyboards"
+condition = "used"
+bids = 0
+time_left = ""
++++
+
+Function: every key sound-tested; all knobs and buttons respond. The LFO TRIG
+button is intermittent — it registers sometimes and not others. The unit has not
+been run for extended sessions and minor pot crackle may have been missed, so the
+seller lists it as-is, without warranty.
+
+Cosmetics: graded "no noticeable scratches or dirt" — the light wear, small
+scratches and dents of a used unit, nothing that stands out. See the photos for
+the exact condition.
+
+Note: the keyboard stand in the photos is for the shoot only and is not included.
