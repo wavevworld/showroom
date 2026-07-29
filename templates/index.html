@@ -21,7 +21,9 @@
       {% endfor %}
     {% endif %}
     {% if hero_cover %}
-    <img class="hero-photo" src="{{ get_url(path=hero_cover) }}" alt="" aria-hidden="true">
+    <a class="hero-photo" href="{{ first_item.permalink }}" aria-label="{{ first_item.title }}">
+      <img src="{{ get_url(path=hero_cover) }}" alt="">
+    </a>
     {% endif %}
   </div>
 </section>

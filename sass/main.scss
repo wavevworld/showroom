@@ -267,8 +267,14 @@ main {
   top: 50%;
   transform: translateY(-50%) rotate(3deg);
   width: 330px;
-  border-radius: 12px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  }
 }
 
 // Catalog layout.
