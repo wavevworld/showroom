@@ -1,4 +1,5 @@
 +++
+title = "Vintage synthesizers from Japanese auctions"
 +++
 
 A curated selection updated weekly — every instrument links straight to its
