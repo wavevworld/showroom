@@ -2,8 +2,9 @@
 
 Micro-showcase of vintage synthesizers picked from Japanese auctions —
 [music.akebono.world](https://music.akebono.world). A static [Zola](https://www.getzola.org)
-site: every card links to the item's page, and from there a button leads to the live
-auction lot on the main company site.
+site: every card links to the item's page; from there the buy button leads to the
+order form on the main company site, and the "Item link" points at the original
+marketplace listing.
 
 ## Stack
 
@@ -35,14 +36,37 @@ A lot's `index.md` carries the lot data in `[extra]`: `price_current`,
 feed the sidebar filters (the lists are generated from the actual lots, so a new
 value shows up automatically); condition renders the card badge; bids and
 time_left are shown as-is and go stale between updates — refresh them together
-with the prices. The `≈ $` prices and the header currency plaque are computed at
-build time from the live mid-market rate (`load_data` from the API pinned in
-`extra.rate_api_url` in `config.toml`); the build fails if that API is
-unreachable — retry the deploy. The short description lives in the `description` front-matter field — it feeds the card, the item page, the meta/og tags
+with the prices. The `≈ $` prices and the header currency plaque come from the
+build-time exchange rate — see "Exchange rate" below. The short description lives
+in the `description` front-matter field — it feeds the card, the item page, the meta/og tags
 and the JSON-LD product markup; the page body is optional longer text for the item
 page. Keep prices in the `¥1,234,567` form so the JSON-LD price parsing stays valid.
 Photos are picked up automatically: the first image by filename is the card cover,
 all images form the gallery on the item page.
+
+## Exchange rate
+
+- No rate is stored anywhere in the repo — templates fetch the mid-market USD→JPY
+  rate at build time (`load_data`) from the API pinned in `extra.rate_api_url` in
+  `config.toml` (currently [Frankfurter](https://frankfurter.dev), the ECB daily
+  fix, keyless). The source is fixed in the config on purpose; don't switch it
+  casually.
+- One number drives everything: the header plaque (`base.html`) and every `≈ $`
+  conversion (the `usd` macro in `macros.html`, used by the catalog cards and the
+  item pages) read the same fetched value, so all cards stay consistent by
+  construction — there is nothing to sync by hand.
+- Freshness equals deploy cadence: the rate is baked into the HTML at build time
+  and stays frozen between deploys. Any push re-bakes it, so the weekly lot cycle
+  refreshes the rate too. That is deliberate — one visible rate at a time.
+- Fail loudly, no fallback: if the rate API is unreachable, the build fails —
+  retry the deploy. Deliberate as well: the site never ships a silently stale or
+  missing rate.
+- The shown rate is the raw mid-market — the service margin is NOT applied on the
+  showcase yet; the `≈` prices are informational, the invoice is authoritative.
+- When the shop backend exposes its own daily service rate, point
+  `rate_api_url` at that endpoint and adjust the JSON path (`fx.rates.JPY`) in
+  `base.html`, `index.html` and `item.html` — the showcase then shows the same
+  figure as the calculator and the invoice.
 
 ## Weekly cycle
 
@@ -107,4 +131,6 @@ docker run --rm -d --name showroom-preview --security-opt label=disable \
 ```
 
 Open http://localhost:1111, stop with `docker stop showroom-preview`.
+`zola serve` does not re-read `config.toml` — after any config change restart
+the container, or every template reload fails with "variable not found".
 A production-like build check: `docker build .`
