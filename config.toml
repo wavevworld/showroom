@@ -12,3 +12,5 @@ compile_sass = true
 [extra]
 # JPY per 1 USD; drives the header plaque and the ≈$ prices.
 jpy_per_usd = 162
+# Where the "Bid or buy" CTA sends people to place an order.
+order_url = "https://my.akebono.world/shop/orders"

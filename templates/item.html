@@ -89,7 +89,7 @@
         <button class="copy-btn" type="button" data-copy="{{ page.extra.auction_url }}" aria-label="Copy link"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></svg></button>
       </p>
 
-      <a class="btn btn--primary btn--cta" href="{{ page.extra.auction_url }}" target="_blank" rel="noopener">Bid or buy on the auction</a>
+      <a class="btn btn--primary btn--cta" href="{{ config.extra.order_url }}" target="_blank" rel="noopener">Bid or buy on the auction</a>
 
       <div class="buybox-pills">
         <a class="pill" href="{{ get_url(path="@/shipping.md") }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v9"/></svg> Cost of shipping</a>
