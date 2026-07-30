@@ -644,13 +644,60 @@ main {
   grid-template-columns: 1fr;
 }
 
+// height: 0 keeps the wrap from defining the grid row height (the main image
+// does), min-height then stretches it to that row — the column never grows
+// past the photo, however many thumbs there are.
+.gallery-thumbs-wrap {
+  position: relative;
+  height: 0;
+  min-height: 100%;
+}
+
 .gallery-thumbs {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.thumbs-arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(1, 21, 40, 0.12);
+  z-index: 2;
+
+  &:hover {
+    background: #fff;
+  }
+}
+
+.thumbs-arrow--up {
+  top: 4px;
+}
+
+.thumbs-arrow--down {
+  bottom: 4px;
 }
 
 .thumb {
+  flex: 0 0 auto; // keep full size; the strip scrolls instead of squashing
   padding: 0;
   border: 2px solid transparent;
   border-radius: 8px;
@@ -1335,12 +1382,23 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .gallery-thumbs {
+  .gallery-thumbs-wrap {
     order: 2;
+    height: auto;
+    min-height: 0;
+  }
+
+  .thumbs-arrow {
+    display: none;
+  }
+
+  .gallery-thumbs {
     flex-direction: row;
-    flex-wrap: wrap;
+    height: auto;
+    overflow-x: auto;
 
     .thumb {
+      flex: 0 0 64px;
       width: 64px;
     }
   }

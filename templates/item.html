@@ -44,12 +44,20 @@
 
   <div class="item-layout">
     <div class="gallery" data-gallery>
-      <div class="gallery-thumbs">
-        {% for img in imgs %}
-        <button class="thumb{% if loop.first %} is-active{% endif %}" type="button" data-thumb data-full="{{ img }}" aria-label="Photo {{ loop.index }}">
-          <img src="{{ img }}" alt="" loading="lazy">
-        </button>
-        {% endfor %}
+      <div class="gallery-thumbs-wrap">
+        {% if imgs | length > 1 %}
+        <button class="thumbs-arrow thumbs-arrow--up" data-thumbs-up type="button" hidden aria-label="Scroll photos up"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5 12 8l6.5 6.5"/></svg></button>
+        {% endif %}
+        <div class="gallery-thumbs" data-thumbs>
+          {% for img in imgs %}
+          <button class="thumb{% if loop.first %} is-active{% endif %}" type="button" data-thumb data-full="{{ img }}" aria-label="Photo {{ loop.index }}">
+            <img src="{{ img }}" alt="" loading="lazy">
+          </button>
+          {% endfor %}
+        </div>
+        {% if imgs | length > 1 %}
+        <button class="thumbs-arrow thumbs-arrow--down" data-thumbs-down type="button" hidden aria-label="Scroll photos down"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg></button>
+        {% endif %}
       </div>
       <div class="gallery-main">
         {% if imgs %}

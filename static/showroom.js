@@ -108,7 +108,28 @@
     var mainImg = $("[data-gallery-main]", gallery);
     var thumbs = $$("[data-thumb]", gallery);
     var counter = $("[data-counter]", gallery);
+    var thumbsBox = $("[data-thumbs]", gallery);
+    var thumbsUp = $("[data-thumbs-up]", gallery);
+    var thumbsDown = $("[data-thumbs-down]", gallery);
     var index = 0;
+
+    var updateThumbArrows = function () {
+      if (!thumbsBox || !thumbsUp || !thumbsDown) return;
+      var overflows = thumbsBox.scrollHeight > thumbsBox.clientHeight + 2;
+      thumbsUp.hidden = !overflows;
+      thumbsDown.hidden = !overflows;
+    };
+
+    // Page the strip by its visible height; wrap around at the ends.
+    var pageThumbs = function (dir) {
+      var max = thumbsBox.scrollHeight - thumbsBox.clientHeight;
+      if (max <= 0) return;
+      var top = thumbsBox.scrollTop;
+      var target;
+      if (dir > 0) target = top >= max - 2 ? 0 : Math.min(top + thumbsBox.clientHeight, max);
+      else target = top <= 2 ? max : Math.max(top - thumbsBox.clientHeight, 0);
+      thumbsBox.scrollTo({ top: target, behavior: "smooth" });
+    };
 
     var show = function (i) {
       if (!thumbs.length || !mainImg) return;
@@ -118,6 +139,7 @@
         t.classList.toggle("is-active", j === index);
       });
       if (counter) counter.textContent = (index + 1) + "/" + thumbs.length;
+      thumbs[index].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     };
 
     thumbs.forEach(function (t, i) {
@@ -127,6 +149,13 @@
     var next = $("[data-next]", gallery);
     if (prev) prev.addEventListener("click", function () { show(index - 1); });
     if (next) next.addEventListener("click", function () { show(index + 1); });
+
+    if (thumbsBox) {
+      if (thumbsUp) thumbsUp.addEventListener("click", function () { pageThumbs(-1); });
+      if (thumbsDown) thumbsDown.addEventListener("click", function () { pageThumbs(1); });
+      window.addEventListener("resize", updateThumbArrows);
+      updateThumbArrows();
+    }
   }
 
   // --- Header: currency selector ----------------------------------------
