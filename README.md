@@ -61,12 +61,18 @@ all images form the gallery on the item page.
 - Fail loudly, no fallback: if the rate API is unreachable, the build fails —
   retry the deploy. Deliberate as well: the site never ships a silently stale or
   missing rate.
-- The shown rate is the raw mid-market — the service margin is NOT applied on the
-  showcase yet; the `≈` prices are informational, the invoice is authoritative.
+- The service margin IS applied on the showcase: the fetched mid is multiplied by
+  `extra.rate_margin` (`0.98` ≈ +2% for the client). Mind the orientation — the
+  constant multiplies the JPY-per-USD rate (fewer yen per dollar → the client
+  pays more dollars); applying it to the dollars-per-yen side would turn the
+  markup into a discount. The `≈` prices are still informational, the invoice is
+  authoritative.
 - When the shop backend exposes its own daily service rate, point
-  `rate_api_url` at that endpoint and adjust the JSON path (`fx.rates.JPY`) in
-  `base.html`, `index.html` and `item.html` — the showcase then shows the same
-  figure as the calculator and the invoice.
+  `rate_api_url` at that endpoint, adjust the JSON path (`fx.rates.JPY`) in
+  `base.html`, `index.html` and `item.html`, and REMOVE `rate_margin` — the
+  shop's rate arrives pre-margined, keeping the constant would apply the margin
+  twice. After the switch the showcase shows the same figure as the calculator
+  and the invoice.
 
 ## Weekly cycle
 

@@ -90,7 +90,7 @@
             <span>Shipping calculator</span>
           </a>
           {% set fx = load_data(url=config.extra.rate_api_url, format="json") %}
-          {% set usd_per_1000 = 1000 / fx.rates.JPY %}
+          {% set usd_per_1000 = 1000 / (fx.rates.JPY * config.extra.rate_margin) %}
           <span class="fx">🇯🇵 1000 JPY <span class="fx-approx">≈</span> 🇺🇸 {{ usd_per_1000 | round(method="common", precision=2) }} USD</span>
           <button class="fx-cur stub" type="button">USD <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>

@@ -3,7 +3,7 @@
 
 {% block content %}
 {% set fx = load_data(url=config.extra.rate_api_url, format="json") %}
-{% set rate = fx.rates.JPY %}
+{% set rate = fx.rates.JPY * config.extra.rate_margin %}
 {% set items = get_section(path="items/_index.md") %}
 
 <section class="hero-wrap container">

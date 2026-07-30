@@ -14,5 +14,10 @@ compile_sass = true
 # so the build fails loudly when it's unreachable — no stored fallback.
 # Later this swaps for the shop's own daily-rate endpoint.
 rate_api_url = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY"
+# Service margin, multiplies the JPY-per-USD mid: fewer yen per dollar, so the
+# client pays ~2% more dollars. REMOVE together with switching rate_api_url to
+# the shop endpoint — that rate arrives pre-margined, keeping this would
+# apply the margin twice.
+rate_margin = 0.98
 # Where the "Bid or buy" CTA sends people to place an order.
 order_url = "https://my.akebono.world/shop/orders"
