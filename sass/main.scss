@@ -208,12 +208,6 @@ main {
   white-space: nowrap;
 }
 
-// One span per currency is baked in; only the active one shows.
-.fx:not(.is-active),
-.price-fx:not(.is-active) {
-  display: none;
-}
-
 .fx-approx {
   opacity: 0.7;
 }

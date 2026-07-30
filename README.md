@@ -46,39 +46,34 @@ all images form the gallery on the item page.
 
 ## Exchange rate
 
-- No rate is stored anywhere in the repo — templates fetch the mid-market JPY
-  rate for every currency listed in `[[extra.currencies]]` in `config.toml` at
-  build time (`load_data`; currently [Frankfurter](https://frankfurter.dev), the
-  ECB daily fix, keyless). Each entry carries `code`, `sign`, `flag` and its API
-  `url`; the first entry (USD) is the default. Adding a currency is one more
-  config block — no code changes. The sources are fixed in the config on
-  purpose; don't switch them casually.
-- Per currency, one number drives everything: the header plaque (`base.html`)
-  and every `≈` conversion (the `approx` macro in `macros.html`, used by the
-  catalog cards and the item pages) read the same fetched value, so all cards
-  stay consistent by construction — there is nothing to sync by hand.
-- All currencies are baked into the HTML, one visible at a time (`is-active`):
-  the header selector switches them client-side (`showroom.js`) and remembers
-  the choice in `localStorage`; without JS the default currency shows and the
-  site stays fully usable.
-- Freshness equals deploy cadence: the rates are baked in at build time and stay
-  frozen between deploys. Any push re-bakes them, so the weekly lot cycle
-  refreshes the rates too. That is deliberate — one visible rate at a time.
-- Fail loudly, no fallback: if a rate API is unreachable, the build fails —
-  retry the deploy. Deliberate as well: the site never ships a silently stale or
-  missing rate.
-- The service margin IS applied on the showcase: each fetched mid is multiplied
-  by `extra.rate_margin` (`0.98` ≈ +2% for the client). Mind the orientation —
-  the constant multiplies the JPY-per-currency rate (fewer yen per unit → the
-  client pays more of their currency); applying it to the other side would turn
-  the markup into a discount. The `≈` prices are still informational, the
-  invoice is authoritative.
-- When the shop backend exposes its own daily service rates, point each
-  currency's `url` at those endpoints, adjust the JSON path (`fx.rates.JPY`) in
-  `base.html`, `index.html` and `item.html`, and REMOVE `rate_margin` — the
-  shop's rates arrive pre-margined, keeping the constant would apply the margin
-  twice. After the switch the showcase shows the same figure as the calculator
-  and the invoice.
+- The build makes no network calls — the BROWSER fetches the mid-market rates
+  once a day (`showroom.js`; currently [Frankfurter](https://frankfurter.dev),
+  the ECB daily fix, keyless, open CORS). Deploys can never fail or stall
+  because of the rate API — the lesson of the 2026-07-30 outage, when Frankfurter's
+  522s blocked every deploy while the fetch still lived in `zola build`.
+- One request covers all currencies: `extra.rate_api` in `config.toml` plus
+  `?base=JPY&symbols=<codes>` built from the `[[extra.currencies]]` list
+  (`code` / `sign` / `flag`; the first entry is the default). Adding a currency
+  is one more config block — no code changes.
+- The HTML carries only ¥ prices plus a hidden `data-jpy` span per price; JS
+  computes every `≈` figure and the header plaque from the same fetched rate, so
+  all cards stay consistent by construction. Rates are cached in `localStorage`
+  for the calendar day (`showroom-rates`), the selector choice in `showroom-cur`.
+- Degrade gracefully: if the fetch fails, yesterday's cached rates are used;
+  with nothing cached (or with JS off) the `≈` prices and the plaque simply stay
+  hidden — ¥ prices, search, filters and everything else are unaffected.
+- The service margin IS applied on the showcase: the mid is multiplied by
+  `extra.rate_margin` (`0.98` ≈ +2% for the client). Mind the orientation — the
+  constant multiplies the JPY-per-unit rate (fewer yen per unit → the client
+  pays more of their currency); applying it to the other side would turn the
+  markup into a discount. The `≈` prices are informational, the invoice is
+  authoritative — Frankfurter rounds to 5 decimals, so the inverted rates carry
+  ~0.1% error, fine for display.
+- When the shop backend exposes its own daily service rate endpoint, point
+  `extra.rate_api` at it (adjust the response path in `showroom.js` if the
+  shape differs) and REMOVE `rate_margin` — the shop's rates arrive
+  pre-margined, keeping the constant would apply the margin twice. After the
+  switch the showcase shows the same figure as the calculator and the invoice.
 
 ## Weekly cycle
 

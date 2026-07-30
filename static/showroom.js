@@ -158,7 +158,10 @@
     }
   }
 
-  // --- Header: currency selector ----------------------------------------
+  // --- Header: currency selector + daily rates ---------------------------
+  // Rates are fetched by the browser (not at build time) and cached in
+  // localStorage for the calendar day; if the API is down, the ≈ prices and
+  // the plaque simply stay hidden — the ¥ prices don't depend on this.
 
   var curWrap = $("[data-curselect]");
   if (curWrap) {
@@ -166,22 +169,73 @@
     var curLabel = $("[data-cur-label]", curWrap);
     var curMenu = $(".fx-menu", curWrap);
     var curOptions = $$("[data-cur-option]", curWrap);
+    var plaque = $("[data-fx-plaque]");
+    var plaqueCur = $("[data-plaque-cur]");
+    var margin = parseFloat(curWrap.dataset.margin) || 1;
+    var rates = null;
 
     var closeCurMenu = function () {
       curMenu.hidden = true;
       curBtn.setAttribute("aria-expanded", "false");
     };
 
-    var setCur = function (code, persist) {
-      var known = curOptions.some(function (o) { return o.dataset.curOption === code; });
-      if (!known) return;
-      $$(".fx, .price-fx").forEach(function (el) {
-        el.classList.toggle("is-active", el.dataset.cur === code);
+    var render = function (code) {
+      var opt = null;
+      curOptions.forEach(function (o) { if (o.dataset.curOption === code) opt = o; });
+      if (!opt || !rates || !rates[code]) return;
+      var jpyPerUnit = (1 / rates[code]) * margin;
+      $$("[data-jpy]").forEach(function (el) {
+        el.textContent = "≈ " + opt.dataset.sign + Math.round(Number(el.dataset.jpy) / jpyPerUnit).toLocaleString("en-US");
+        el.hidden = false;
       });
+      if (plaque && plaqueCur) {
+        plaqueCur.textContent = opt.dataset.flag + " " + (1000 / jpyPerUnit).toFixed(2) + " " + code;
+        plaque.hidden = false;
+      }
       curLabel.textContent = code;
+    };
+
+    var setCur = function (code, persist) {
+      render(code);
       if (persist) {
         try { localStorage.setItem("showroom-cur", code); } catch (e) {}
       }
+    };
+
+    var initCur = function () {
+      var saved = null;
+      try { saved = localStorage.getItem("showroom-cur"); } catch (e) {}
+      var known = curOptions.some(function (o) { return o.dataset.curOption === saved; });
+      setCur(known ? saved : curOptions[0].dataset.curOption, false);
+    };
+
+    var loadRates = function () {
+      var today = new Date().toISOString().slice(0, 10);
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem("showroom-rates")); } catch (e) {}
+      if (cached && cached.day === today && cached.rates) {
+        rates = cached.rates;
+        initCur();
+        return;
+      }
+      if (!window.fetch) return;
+      fetch(curWrap.dataset.rateUrl)
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          rates = data.rates;
+          try { localStorage.setItem("showroom-rates", JSON.stringify({ day: today, rates: rates })); } catch (e) {}
+          initCur();
+        })
+        .catch(function () {
+          // Yesterday's fix beats no prices at all.
+          if (cached && cached.rates) {
+            rates = cached.rates;
+            initCur();
+          }
+        });
     };
 
     curBtn.addEventListener("click", function () {
@@ -202,10 +256,7 @@
       if (e.key === "Escape") closeCurMenu();
     });
 
-    try {
-      var savedCur = localStorage.getItem("showroom-cur");
-      if (savedCur) setCur(savedCur, false);
-    } catch (e) {}
+    loadRates();
   }
 
   // --- Copy the auction link --------------------------------------------

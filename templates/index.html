@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "macros.html" as m %}
 
 {% block content %}
 {% set items = get_section(path="items/_index.md") %}
@@ -111,12 +110,7 @@
           </div>
           <div class="card-price">
             <p class="card-label">Buy it now for</p>
-            <p class="price price--buy">{{ it.extra.price_buyout }}
-              {%- for c in config.extra.currencies %}
-              {%- set fx = load_data(url=c.url, format="json") %}
-              {%- set rate = fx.rates.JPY * config.extra.rate_margin %}
-              <span class="price-fx{% if loop.first %} is-active{% endif %}" data-cur="{{ c.code }}">≈ {{ c.sign }}{{ m::approx(jpy=buy, rate=rate) }}</span>
-              {%- endfor %}</p>
+            <p class="price price--buy">{{ it.extra.price_buyout }} <span class="price-fx" data-jpy="{{ buy }}" hidden></span></p>
           </div>
           <div class="card-meta">
             <span class="meta"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5.5 18.5 11M10.5 8 16 13.5M14 7l-6.5 6.5M4 20h9"/><path d="m7.5 10.5 6 6"/></svg> {{ it.extra.bids | default(value=0) }}</span>
