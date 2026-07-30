@@ -6,7 +6,6 @@ date = 2026-07-28
 [extra]
 price_current = "¥168,700"
 price_buyout = "¥168,700"
-auction_url = ""
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z574202020"
 brand = "Roland"
 category = "Synths, Keyboards"

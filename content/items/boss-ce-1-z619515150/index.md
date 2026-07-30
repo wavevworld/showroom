@@ -6,7 +6,6 @@ date = 2026-07-25
 [extra]
 price_current = "¥85,000"
 price_buyout = "¥85,000"
-auction_url = ""
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z619515150"
 brand = "BOSS"
 category = "Effects, Pedals"

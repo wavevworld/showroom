@@ -6,7 +6,6 @@ date = 2026-07-29
 [extra]
 price_current = "¥360,581"
 price_buyout = "¥360,581"
-auction_url = ""
 source_url = "https://jp.mercari.com/item/m15718625254"
 brand = "Roland"
 category = "Synths, Keyboards"

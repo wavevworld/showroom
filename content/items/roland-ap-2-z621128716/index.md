@@ -6,7 +6,6 @@ date = 2026-07-24
 [extra]
 price_current = "¥32,285"
 price_buyout = "¥32,285"
-auction_url = ""
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z621128716"
 brand = "Roland"
 category = "Effects, Pedals"

@@ -6,7 +6,6 @@ date = 2026-07-27
 [extra]
 price_current = "¥95,000"
 price_buyout = "¥95,000"
-auction_url = ""
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z436808964"
 brand = "Roland"
 category = "Drum Machines"

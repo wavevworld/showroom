@@ -29,7 +29,8 @@ sold.sh                 archives sold lots (see below)
 ```
 
 A lot's `index.md` carries the lot data in `[extra]`: `price_current`,
-`price_buyout`, `auction_url`, plus `brand`, `category`, `condition`
+`price_buyout`, `source_url` (the original marketplace listing, shown as
+"Item link" on the item page), plus `brand`, `category`, `condition`
 (`"new"`/`"used"`), `bids` and `time_left` (e.g. `"2 days"`). Brand and category
 feed the sidebar filters (the lists are generated from the actual lots, so a new
 value shows up automatically); condition renders the card badge; bids and
