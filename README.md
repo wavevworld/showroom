@@ -46,31 +46,37 @@ all images form the gallery on the item page.
 
 ## Exchange rate
 
-- No rate is stored anywhere in the repo — templates fetch the mid-market USD→JPY
-  rate at build time (`load_data`) from the API pinned in `extra.rate_api_url` in
-  `config.toml` (currently [Frankfurter](https://frankfurter.dev), the ECB daily
-  fix, keyless). The source is fixed in the config on purpose; don't switch it
-  casually.
-- One number drives everything: the header plaque (`base.html`) and every `≈ $`
-  conversion (the `usd` macro in `macros.html`, used by the catalog cards and the
-  item pages) read the same fetched value, so all cards stay consistent by
-  construction — there is nothing to sync by hand.
-- Freshness equals deploy cadence: the rate is baked into the HTML at build time
-  and stays frozen between deploys. Any push re-bakes it, so the weekly lot cycle
-  refreshes the rate too. That is deliberate — one visible rate at a time.
-- Fail loudly, no fallback: if the rate API is unreachable, the build fails —
+- No rate is stored anywhere in the repo — templates fetch the mid-market JPY
+  rate for every currency listed in `[[extra.currencies]]` in `config.toml` at
+  build time (`load_data`; currently [Frankfurter](https://frankfurter.dev), the
+  ECB daily fix, keyless). Each entry carries `code`, `sign`, `flag` and its API
+  `url`; the first entry (USD) is the default. Adding a currency is one more
+  config block — no code changes. The sources are fixed in the config on
+  purpose; don't switch them casually.
+- Per currency, one number drives everything: the header plaque (`base.html`)
+  and every `≈` conversion (the `approx` macro in `macros.html`, used by the
+  catalog cards and the item pages) read the same fetched value, so all cards
+  stay consistent by construction — there is nothing to sync by hand.
+- All currencies are baked into the HTML, one visible at a time (`is-active`):
+  the header selector switches them client-side (`showroom.js`) and remembers
+  the choice in `localStorage`; without JS the default currency shows and the
+  site stays fully usable.
+- Freshness equals deploy cadence: the rates are baked in at build time and stay
+  frozen between deploys. Any push re-bakes them, so the weekly lot cycle
+  refreshes the rates too. That is deliberate — one visible rate at a time.
+- Fail loudly, no fallback: if a rate API is unreachable, the build fails —
   retry the deploy. Deliberate as well: the site never ships a silently stale or
   missing rate.
-- The service margin IS applied on the showcase: the fetched mid is multiplied by
-  `extra.rate_margin` (`0.98` ≈ +2% for the client). Mind the orientation — the
-  constant multiplies the JPY-per-USD rate (fewer yen per dollar → the client
-  pays more dollars); applying it to the dollars-per-yen side would turn the
-  markup into a discount. The `≈` prices are still informational, the invoice is
-  authoritative.
-- When the shop backend exposes its own daily service rate, point
-  `rate_api_url` at that endpoint, adjust the JSON path (`fx.rates.JPY`) in
+- The service margin IS applied on the showcase: each fetched mid is multiplied
+  by `extra.rate_margin` (`0.98` ≈ +2% for the client). Mind the orientation —
+  the constant multiplies the JPY-per-currency rate (fewer yen per unit → the
+  client pays more of their currency); applying it to the other side would turn
+  the markup into a discount. The `≈` prices are still informational, the
+  invoice is authoritative.
+- When the shop backend exposes its own daily service rates, point each
+  currency's `url` at those endpoints, adjust the JSON path (`fx.rates.JPY`) in
   `base.html`, `index.html` and `item.html`, and REMOVE `rate_margin` — the
-  shop's rate arrives pre-margined, keeping the constant would apply the margin
+  shop's rates arrive pre-margined, keeping the constant would apply the margin
   twice. After the switch the showcase shows the same figure as the calculator
   and the invoice.
 
@@ -118,7 +124,7 @@ Then commit and push — DigitalOcean rebuilds the site.
   sold lots keep their old URL alive via a redirect, so nothing ever turns into a 404.
 - Canonical URLs, OpenGraph tags, `sitemap.xml` and `robots.txt` are generated
   automatically (Zola + `templates/base.html`), nothing to maintain.
-- The footer links only to pages that exist; the currency selector, the socials
+- The footer links only to pages that exist; the socials
   and “Ask a question” are visual stubs waiting for real destinations. The
   shipping calculator (`/shipping/`, `templates/shipping.html`) is form-only for
   now: the example chips and “+ Add item” are stubs, the estimate shows dashes —

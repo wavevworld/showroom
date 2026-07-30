@@ -129,6 +129,56 @@
     if (next) next.addEventListener("click", function () { show(index + 1); });
   }
 
+  // --- Header: currency selector ----------------------------------------
+
+  var curWrap = $("[data-curselect]");
+  if (curWrap) {
+    var curBtn = $(".fx-cur", curWrap);
+    var curLabel = $("[data-cur-label]", curWrap);
+    var curMenu = $(".fx-menu", curWrap);
+    var curOptions = $$("[data-cur-option]", curWrap);
+
+    var closeCurMenu = function () {
+      curMenu.hidden = true;
+      curBtn.setAttribute("aria-expanded", "false");
+    };
+
+    var setCur = function (code, persist) {
+      var known = curOptions.some(function (o) { return o.dataset.curOption === code; });
+      if (!known) return;
+      $$(".fx, .price-fx").forEach(function (el) {
+        el.classList.toggle("is-active", el.dataset.cur === code);
+      });
+      curLabel.textContent = code;
+      if (persist) {
+        try { localStorage.setItem("showroom-cur", code); } catch (e) {}
+      }
+    };
+
+    curBtn.addEventListener("click", function () {
+      var opening = curMenu.hidden;
+      curMenu.hidden = !opening;
+      curBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+    });
+    curOptions.forEach(function (o) {
+      o.addEventListener("click", function () {
+        setCur(o.dataset.curOption, true);
+        closeCurMenu();
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!curWrap.contains(e.target)) closeCurMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeCurMenu();
+    });
+
+    try {
+      var savedCur = localStorage.getItem("showroom-cur");
+      if (savedCur) setCur(savedCur, false);
+    } catch (e) {}
+  }
+
   // --- Copy the auction link --------------------------------------------
 
   $$("[data-copy]").forEach(function (btn) {

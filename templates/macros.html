@@ -1,6 +1,6 @@
-{# Approximate USD price from a JPY amount, using the build-time rate.
-   Whole dollars, comma-separated thousands (covers up to $999,999). #}
-{% macro usd(jpy, rate) %}
+{# Approximate price from a JPY amount, using a build-time JPY-per-unit rate.
+   Whole units, comma-separated thousands (covers up to 999,999). #}
+{% macro approx(jpy, rate) %}
 {%- set d = jpy / rate -%}
 {%- set d = d | round -%}
 {%- set d = d | int -%}
@@ -11,4 +11,4 @@
 {%- else -%}
   {{- d -}}
 {%- endif -%}
-{% endmacro usd %}
+{% endmacro approx %}

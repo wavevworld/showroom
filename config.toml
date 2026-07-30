@@ -10,14 +10,33 @@ compile_sass = true
 [markdown]
 
 [extra]
-# Mid-market USD→JPY source; templates fetch it at build time (load_data),
-# so the build fails loudly when it's unreachable — no stored fallback.
-# Later this swaps for the shop's own daily-rate endpoint.
-rate_api_url = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY"
-# Service margin, multiplies the JPY-per-USD mid: fewer yen per dollar, so the
-# client pays ~2% more dollars. REMOVE together with switching rate_api_url to
-# the shop endpoint — that rate arrives pre-margined, keeping this would
-# apply the margin twice.
+# Service margin, multiplies each JPY-per-currency mid: fewer yen per unit, so
+# the client pays ~2% more of their currency. REMOVE together with switching
+# the currency urls to the shop endpoints — those rates arrive pre-margined,
+# keeping this would apply the margin twice.
 rate_margin = 0.98
 # Where the "Bid or buy" CTA sends people to place an order.
 order_url = "https://my.akebono.world/shop/orders"
+
+# Currencies for the ≈ prices and the header selector. First entry is the
+# default (the one visible without JS). Each url must return the JPY-per-<code>
+# mid in rates.JPY (Frankfurter: base=<code>&symbols=JPY); templates fetch them
+# at build time (load_data) — the build fails loudly when one is unreachable,
+# no stored fallback. Adding a currency is one more block here, no code changes.
+[[extra.currencies]]
+code = "USD"
+sign = "$"
+flag = "🇺🇸"
+url = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY"
+
+[[extra.currencies]]
+code = "EUR"
+sign = "€"
+flag = "🇪🇺"
+url = "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=JPY"
+
+[[extra.currencies]]
+code = "GBP"
+sign = "£"
+flag = "🇬🇧"
+url = "https://api.frankfurter.dev/v1/latest?base=GBP&symbols=JPY"

@@ -30,8 +30,6 @@
 {% endblock extra_head %}
 
 {% block content %}
-{% set fx = load_data(url=config.extra.rate_api_url, format="json") %}
-{% set rate = fx.rates.JPY * config.extra.rate_margin %}
 {% set cond = page.extra.condition | default(value="used") %}
 {% set buy = page.extra.price_buyout | replace(from="¥", to="") | replace(from=",", to="") | trim | int %}
 {% set_global imgs = [] %}
@@ -77,7 +75,12 @@
       <p class="price price--bid price--lg">{{ page.extra.price_current }}</p>
 
       <p class="card-label">Buy it now for</p>
-      <p class="price price--buy price--lg">{{ page.extra.price_buyout }} <span class="price-usd">≈ ${{ m::usd(jpy=buy, rate=rate) }}</span></p>
+      <p class="price price--buy price--lg">{{ page.extra.price_buyout }}
+        {%- for c in config.extra.currencies %}
+        {%- set fx = load_data(url=c.url, format="json") %}
+        {%- set rate = fx.rates.JPY * config.extra.rate_margin %}
+        <span class="price-fx{% if loop.first %} is-active{% endif %}" data-cur="{{ c.code }}">≈ {{ c.sign }}{{ m::approx(jpy=buy, rate=rate) }}</span>
+        {%- endfor %}</p>
 
       <div class="card-meta">
         <span class="meta"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5.5 18.5 11M10.5 8 16 13.5M14 7l-6.5 6.5M4 20h9"/><path d="m7.5 10.5 6 6"/></svg> {{ page.extra.bids | default(value=0) }}</span>
