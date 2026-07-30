@@ -10,7 +10,9 @@ compile_sass = true
 [markdown]
 
 [extra]
-# JPY per 1 USD; drives the header plaque and the ≈$ prices.
-jpy_per_usd = 162
+# Mid-market USD→JPY source; templates fetch it at build time (load_data),
+# so the build fails loudly when it's unreachable — no stored fallback.
+# Later this swaps for the shop's own daily-rate endpoint.
+rate_api_url = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY"
 # Where the "Bid or buy" CTA sends people to place an order.
 order_url = "https://my.akebono.world/shop/orders"

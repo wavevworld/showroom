@@ -36,8 +36,9 @@ feed the sidebar filters (the lists are generated from the actual lots, so a new
 value shows up automatically); condition renders the card badge; bids and
 time_left are shown as-is and go stale between updates — refresh them together
 with the prices. The `≈ $` prices and the header currency plaque are computed at
-build time from `extra.jpy_per_usd` in `config.toml` — nudge the rate when it
-drifts. The short description lives in the `description` front-matter field — it feeds the card, the item page, the meta/og tags
+build time from the live mid-market rate (`load_data` from the API pinned in
+`extra.rate_api_url` in `config.toml`); the build fails if that API is
+unreachable — retry the deploy. The short description lives in the `description` front-matter field — it feeds the card, the item page, the meta/og tags
 and the JSON-LD product markup; the page body is optional longer text for the item
 page. Keep prices in the `¥1,234,567` form so the JSON-LD price parsing stays valid.
 Photos are picked up automatically: the first image by filename is the card cover,

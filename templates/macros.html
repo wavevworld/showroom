@@ -1,4 +1,4 @@
-{# Approximate USD price from a JPY amount, using the rate from config.
+{# Approximate USD price from a JPY amount, using the build-time rate.
    Whole dollars, comma-separated thousands (covers up to $999,999). #}
 {% macro usd(jpy, rate) %}
 {%- set d = jpy / rate -%}

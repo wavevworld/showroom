@@ -2,7 +2,8 @@
 {% import "macros.html" as m %}
 
 {% block content %}
-{% set rate = config.extra.jpy_per_usd %}
+{% set fx = load_data(url=config.extra.rate_api_url, format="json") %}
+{% set rate = fx.rates.JPY %}
 {% set items = get_section(path="items/_index.md") %}
 
 <section class="hero-wrap container">

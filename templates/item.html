@@ -30,7 +30,8 @@
 {% endblock extra_head %}
 
 {% block content %}
-{% set rate = config.extra.jpy_per_usd %}
+{% set fx = load_data(url=config.extra.rate_api_url, format="json") %}
+{% set rate = fx.rates.JPY %}
 {% set cond = page.extra.condition | default(value="used") %}
 {% set buy = page.extra.price_buyout | replace(from="¥", to="") | replace(from=",", to="") | trim | int %}
 {% set_global imgs = [] %}
