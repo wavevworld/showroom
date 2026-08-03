@@ -911,11 +911,11 @@ main {
   }
 }
 
-// Shipping calculator (form only for now; estimates arrive with the calc script).
+// Shipping calculator.
 
 .calc {
   max-width: 640px;
-  margin: 0 0 80px;
+  margin: 0;
 }
 
 .calc-notice {
@@ -935,12 +935,6 @@ main {
   }
 }
 
-.calc-label {
-  margin: 26px 0 10px;
-  font-size: 14px;
-  font-weight: 800;
-}
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -957,13 +951,11 @@ main {
   font-weight: 600;
   cursor: pointer;
 
-  &:hover {
-    border-color: var(--muted);
-  }
-
+  &:hover,
   &.is-active {
-    border-color: var(--navy);
-    box-shadow: inset 0 0 0 1px var(--navy);
+    border-color: #7b5cf0;
+    background: #f8f6ff;
+    color: #4b2fb8;
   }
 }
 
@@ -1001,6 +993,31 @@ main {
   display: grid;
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.item {
+  position: relative;
+
+  & + .item {
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    padding: 14px 14px 4px;
+    margin-bottom: 10px;
+  }
+}
+
+.item-del {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: #ededed;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
 }
 
 .calc-row--2 {
@@ -1068,7 +1085,7 @@ main {
     padding: 14px 16px;
     cursor: pointer;
     list-style: none;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 800;
 
     &::-webkit-details-marker {
@@ -1108,26 +1125,6 @@ main {
   }
 }
 
-.privnote {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-  background: #fbffee;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.5;
-  cursor: pointer;
-
-  input {
-    flex: none;
-    margin: 2px 0 0;
-    width: 15px;
-    height: 15px;
-    accent-color: var(--blue);
-  }
-}
-
 .addon {
   display: flex;
   align-items: center;
@@ -1159,7 +1156,7 @@ main {
 .estimate {
   background: #e1e3e5;
   border-radius: 12px;
-  padding: 8px 16px;
+  padding: 6px 16px 12px;
 }
 
 .est-row {
@@ -1176,15 +1173,163 @@ main {
   }
 }
 
+.est-fx {
+  margin: 0;
+  padding: 8px 0 0;
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .est-row--total {
   border-bottom: none;
-  padding: 18px 0 12px;
+  padding: 4px 0 6px;
+  font-size: 17px;
   font-weight: 800;
 
   span:last-child {
-    font-size: 22px;
-    font-weight: 900;
+    font-size: 24px;
+    font-weight: 800;
   }
+}
+
+.est-note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.est-empty {
+  margin: 0;
+  padding: 14px 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+// Gear hunt + price questions CTA under the calculator.
+
+.hunt {
+  max-width: 640px;
+  margin: 14px 0 0;
+  background: #fdfde7;
+  border: 1.5px solid #e4e96a;
+  border-radius: 16px;
+  padding: 18px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+}
+
+.hunt-row {
+  display: flex;
+  gap: 8px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 14px;
+
+    &:focus {
+      outline: 2px solid var(--blue);
+    }
+  }
+
+  button {
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: var(--green);
+    padding: 0 18px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+}
+
+.hunt p.hunt-ok {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--new);
+}
+
+.ask {
+  max-width: 640px;
+  margin: 26px 0 80px;
+  background: linear-gradient(112deg, #7b5cf0, #5f3fd3);
+  border-radius: 16px;
+  padding: 22px;
+  color: #fff;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e6deff;
+  }
+}
+
+.ask-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ask-main {
+  background: var(--green);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+
+  &:hover {
+    background: #c3f884;
+  }
+}
+
+.ask-alt {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    border-color: #fff;
+  }
+}
+
+.ask p.ask-tiny {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  color: #c9bdf6;
 }
 
 // Footer.

@@ -6,6 +6,11 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  // Current header currency, shared with the shipping calculator: the fx
+  // render below refreshes it and pings the listeners.
+  var fxState = null;
+  var fxListeners = [];
+
   // --- Catalog: header search + sidebar filters -------------------------
 
   var grid = $("[data-grid]");
@@ -193,6 +198,8 @@
         plaque.hidden = false;
       }
       curLabel.textContent = code;
+      fxState = { sign: opt.dataset.sign, jpyPerUnit: jpyPerUnit };
+      fxListeners.forEach(function (fn) { fn(); });
     };
 
     var setCur = function (code, persist) {
@@ -257,6 +264,186 @@
     });
 
     loadRates();
+  }
+
+  // --- Shipping calculator ----------------------------------------------
+  // The total is the landed cost without import duties: item price + EMS
+  // tariff (our per-parcel margin baked in) + service fee (¥500 flat, +3%
+  // on the amount above ¥200k capped at ¥20k per lot) + packing addons.
+
+  var calc = $("[data-calc]");
+  if (calc) {
+    // [max kg, zone 1..5]; zones match the option values in the country
+    // select: 1 East Asia, 2 SE Asia, 3 Europe/Oceania/Canada/Middle East,
+    // 4 US, 5 South America/Africa.
+    var EMS = [
+      [0.5, 1450, 1900, 3150, 3900, 3600], [0.6, 1600, 2150, 3400, 4180, 3900],
+      [0.7, 1750, 2400, 3650, 4460, 4200], [0.8, 1900, 2650, 3900, 4740, 4500],
+      [0.9, 2050, 2900, 4150, 5020, 4800], [1, 2200, 3150, 4400, 5300, 5100],
+      [1.25, 2500, 3500, 5000, 5990, 5850], [1.5, 2800, 3850, 5550, 6600, 6600],
+      [1.75, 3100, 4200, 6150, 7290, 7350], [2, 3400, 4550, 6700, 7900, 8100],
+      [2.5, 3900, 5150, 7750, 9100, 9600], [3, 4400, 5750, 8800, 10300, 11100],
+      [3.5, 4900, 6350, 9850, 11500, 12600], [4, 5400, 6950, 10900, 12700, 14100],
+      [4.5, 5900, 7550, 11950, 13900, 15600], [5, 6400, 8150, 13000, 15100, 17100],
+      [5.5, 6900, 8750, 14050, 16300, 18600], [6, 7400, 9350, 15100, 17500, 20100],
+      [7, 8200, 10350, 17200, 19900, 22500], [8, 9000, 11350, 19300, 22300, 24900],
+      [9, 9800, 12350, 21400, 24700, 27300], [10, 10600, 13350, 23500, 27100, 29700],
+      [11, 11400, 14350, 25600, 29500, 32100], [12, 12200, 15350, 27700, 31900, 34500],
+      [13, 13000, 16350, 29800, 34300, 36900], [14, 13800, 17350, 31900, 36700, 39300],
+      [15, 14600, 18350, 34000, 39100, 41700], [16, 15400, 19350, 36100, 41500, 44100],
+      [17, 16200, 20350, 38200, 43900, 46500], [18, 17000, 21350, 40300, 46300, 48900],
+      [19, 17800, 22350, 42400, 48700, 51300], [20, 18600, 23350, 44500, 51100, 53700],
+      [21, 19400, 24350, 46600, 53500, 56100], [22, 20200, 25350, 48700, 55900, 58500],
+      [23, 21000, 26350, 50800, 58300, 60900], [24, 21800, 27350, 52900, 60700, 63300],
+      [25, 22600, 28350, 55000, 63100, 65700], [26, 23400, 29350, 57100, 65500, 68100],
+      [27, 24200, 30350, 59200, 67900, 70500], [28, 25000, 31350, 61300, 70300, 72900],
+      [29, 25800, 32350, 63400, 72700, 75300], [30, 26600, 33350, 65500, 75100, 77700]
+    ];
+    var EMS_MARKUP = 500;
+
+    var itemsBox = $("[data-items]", calc);
+    var estBox = $("[data-est]", calc);
+    var countrySel = $('select[name="country"]', calc);
+    var items = [{ p: "", w: "", d: ["", "", ""] }];
+
+    var yen = function (n) { return "¥" + Math.round(n).toLocaleString("en-US"); };
+    var packFee = function (kg) { return kg <= 5 ? 500 : kg <= 20 ? 1000 : 1500; };
+
+    var emsPrice = function (kg, zone) {
+      for (var i = 0; i < EMS.length; i++) {
+        if (kg <= EMS[i][0]) return EMS[i][zone] + EMS_MARKUP;
+      }
+      return null;
+    };
+
+    var itemField = function (i, f, placeholder, unit, label) {
+      var value = f === "p" ? items[i].p : f === "w" ? items[i].w : items[i].d[+f];
+      return '<label class="field"><input type="number" min="0" step="any" placeholder="' + placeholder +
+        '" value="' + value + '" data-i="' + i + '" data-f="' + f + '" aria-label="' + label +
+        '"><span class="unit">' + unit + "</span></label>";
+    };
+
+    var renderItems = function () {
+      itemsBox.innerHTML = items.map(function (it, i) {
+        return '<div class="item">' +
+          (i > 0 ? '<button type="button" class="item-del" data-del="' + i + '" aria-label="Remove item">×</button>' : "") +
+          '<div class="calc-row calc-row--2">' +
+            itemField(i, "p", "Price, ¥", "¥", "Item price, yen") +
+            itemField(i, "w", "Weight, kg", "kg", "Weight, kilograms") +
+          "</div>" +
+          '<div class="calc-row calc-row--3">' +
+            itemField(i, "0", "Length, cm", "cm", "Length, centimeters") +
+            itemField(i, "1", "Width, cm", "cm", "Width, centimeters") +
+            itemField(i, "2", "Height, cm", "cm", "Height, centimeters") +
+          "</div>" +
+        "</div>";
+      }).join("");
+    };
+
+    var renderEstimate = function () {
+      var kg = 0, priceSum = 0, perLot = [];
+      items.forEach(function (it) {
+        kg += +it.w || 0;
+        var p = +it.p || 0;
+        priceSum += p;
+        if (p > 0) perLot.push(p);
+      });
+      var zone = +countrySel.value || 0;
+
+      var packPrice = yen(packFee(kg || 1));
+      $$('[data-addon-price="cb"], [data-addon-price="sf"]', calc).forEach(function (el) {
+        el.textContent = packPrice;
+      });
+
+      if (!priceSum || !kg || !zone) {
+        estBox.innerHTML = '<p class="est-empty">Complete all required fields to calculate shipping costs</p>';
+        return;
+      }
+
+      var oversize = items.some(function (it) {
+        var l = +it.d[0] || 0, w = +it.d[1] || 0, h = +it.d[2] || 0;
+        return l > 150 || (l && l + 2 * (w + h) > 300);
+      });
+      var ship = kg <= 30 && !oversize ? emsPrice(kg, zone) : null;
+      if (ship === null) {
+        estBox.innerHTML = '<p class="est-empty">' +
+          (kg > 30 ? "Over the 30 kg EMS limit" : "Exceeds EMS size limits") +
+          " — <strong>ask us for a freight quote</strong> via our parent company's channel.</p>";
+        return;
+      }
+
+      var fee = perLot.reduce(function (sum, p) {
+        return sum + 500 + Math.min(20000, Math.max(0, p - 200000) * 0.03);
+      }, 0);
+      var pack = 0;
+      $$('input[name="addon"]:checked', calc).forEach(function (input) {
+        pack += input.value === "vid" ? 2000 : input.value === "ph" ? 500 : packFee(kg);
+      });
+      var total = priceSum + fee + ship + pack;
+
+      var html = '<div class="est-row"><span>EMS shipping · ' + Math.round(kg * 100) / 100 + " kg</span><span>" + yen(ship) + "</span></div>" +
+        '<div class="est-row"><span>Service fee (¥500 flat' + (fee > 500 * perLot.length ? " +3% over ¥200k" : "") + ")</span><span>" + yen(fee) + "</span></div>";
+      if (pack) html += '<div class="est-row"><span>Packing addons</span><span>' + yen(pack) + "</span></div>";
+      if (fxState) {
+        html += '<p class="est-fx">≈ ' + fxState.sign +
+          (total / fxState.jpyPerUnit).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "</p>";
+      }
+      html += '<div class="est-row est-row--total"><span>Total</span><span>' + yen(total) + "</span></div>" +
+        '<p class="est-note">*Import duties of the destination country are not included</p>';
+      estBox.innerHTML = html;
+    };
+
+    calc.addEventListener("submit", function (e) { e.preventDefault(); });
+    calc.addEventListener("click", function (e) {
+      if (e.target.closest("[data-add-item]")) {
+        items.push({ p: "", w: "", d: ["", "", ""] });
+        renderItems();
+        renderEstimate();
+        return;
+      }
+      var del = e.target.closest("[data-del]");
+      if (del) {
+        items.splice(+del.dataset.del, 1);
+        renderItems();
+        renderEstimate();
+        return;
+      }
+      var chip = e.target.closest(".chip");
+      if (chip) {
+        var ex = JSON.parse(chip.dataset.ex);
+        items = [{ p: ex.p, w: ex.w, d: ex.d.slice() }];
+        $$(".chip", calc).forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+        renderItems();
+        renderEstimate();
+      }
+    });
+    calc.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.dataset.i === undefined || t.dataset.f === undefined) return;
+      var it = items[+t.dataset.i];
+      if (!it) return;
+      if (t.dataset.f === "p") it.p = t.value;
+      else if (t.dataset.f === "w") it.w = t.value;
+      else it.d[+t.dataset.f] = t.value;
+      renderEstimate();
+    });
+    calc.addEventListener("change", function (e) {
+      if (e.target === countrySel || e.target.name === "addon") renderEstimate();
+    });
+
+    var huntSend = $("[data-hunt-send]");
+    if (huntSend) {
+      huntSend.addEventListener("click", function () {
+        var query = ($("[data-hunt-input]").value || "").trim();
+        if (!query) return;
+        location.href = "mailto:shop@akebono.world?subject=" + encodeURIComponent("Gear hunt request") +
+          "&body=" + encodeURIComponent(query);
+        $("[data-hunt-ok]").hidden = false;
+      });
+    }
+
+    fxListeners.push(renderEstimate);
+    renderEstimate();
   }
 
   // --- Copy the auction link --------------------------------------------

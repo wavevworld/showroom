@@ -7,8 +7,6 @@
 </div>
 
 <div class="container">
-  {# Form only for now — the estimate is computed by a script that lands later.
-     data-est hooks mark where the numbers go. #}
   <form class="calc" data-calc>
     <p class="calc-notice">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13" stroke-linecap="round"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>
@@ -16,89 +14,128 @@
       shipping fees. Customs clearance fee are not included.
     </p>
 
-    <p class="calc-label">Try an example</p>
+    <h2 class="calc-h">Try an example</h2>
     <div class="chips">
-      <button type="button" class="chip is-active stub">Roland Juno-6</button>
-      <button type="button" class="chip stub">Roland SH-101</button>
-      <button type="button" class="chip stub">KORG MS-20 Mini</button>
-      <button type="button" class="chip stub">Boss FX pedal</button>
+      <button type="button" class="chip" data-ex='{"p":185000,"w":12,"d":[103,32,11]}'>Roland Juno-6</button>
+      <button type="button" class="chip" data-ex='{"p":205200,"w":6,"d":[89,30,10]}'>Roland SH-101</button>
+      <button type="button" class="chip" data-ex='{"p":45000,"w":5.5,"d":[55,35,20]}'>KORG MS-20 Mini</button>
+      <button type="button" class="chip" data-ex='{"p":18000,"w":1.2,"d":[20,15,10]}'>Boss FX pedal</button>
+      <button type="button" class="chip" data-ex='{"p":720000,"w":14,"d":[99.5,31,11]}'>Roland Jupiter-6</button>
     </div>
 
     <div class="calc-sect-head">
       <h2>Item</h2>
-      <button type="button" class="add-item stub">+ Add item</button>
+      <button type="button" class="add-item" data-add-item>+ Add item</button>
     </div>
-    <div class="calc-row calc-row--2">
-      <label class="field"><input type="text" inputmode="decimal" name="price" value="720,000.00" aria-label="Item price, yen"><span class="unit">¥</span></label>
-      <label class="field"><input type="text" inputmode="decimal" name="weight" value="14" aria-label="Weight, kilograms"><span class="unit">kg</span></label>
-    </div>
-    <div class="calc-row calc-row--3">
-      <label class="field"><input type="text" inputmode="decimal" name="length" value="99.5" aria-label="Length, centimeters"><span class="unit">cm</span></label>
-      <label class="field"><input type="text" inputmode="decimal" name="width" value="31" aria-label="Width, centimeters"><span class="unit">cm</span></label>
-      <label class="field"><input type="text" inputmode="decimal" name="height" value="11" aria-label="Height, centimeters"><span class="unit">cm</span></label>
+    {# The first item is static so the form shows up with JS disabled; the
+       calculator re-renders this container with the same markup. #}
+    <div data-items>
+      <div class="item">
+        <div class="calc-row calc-row--2">
+          <label class="field"><input type="number" min="0" step="any" placeholder="Price, ¥" data-i="0" data-f="p" aria-label="Item price, yen"><span class="unit">¥</span></label>
+          <label class="field"><input type="number" min="0" step="any" placeholder="Weight, kg" data-i="0" data-f="w" aria-label="Weight, kilograms"><span class="unit">kg</span></label>
+        </div>
+        <div class="calc-row calc-row--3">
+          <label class="field"><input type="number" min="0" step="any" placeholder="Length, cm" data-i="0" data-f="0" aria-label="Length, centimeters"><span class="unit">cm</span></label>
+          <label class="field"><input type="number" min="0" step="any" placeholder="Width, cm" data-i="0" data-f="1" aria-label="Width, centimeters"><span class="unit">cm</span></label>
+          <label class="field"><input type="number" min="0" step="any" placeholder="Height, cm" data-i="0" data-f="2" aria-label="Height, centimeters"><span class="unit">cm</span></label>
+        </div>
+      </div>
     </div>
 
     <h2 class="calc-h">Destination</h2>
     <div class="calc-row">
+      {# Option values are EMS zone columns in the tariff table (showroom.js). #}
       <select class="field-select" name="country" aria-label="Country">
-        <option selected>United States</option>
-        <option>Canada</option>
-        <option>United Kingdom</option>
-        <option>Germany</option>
-        <option>France</option>
-        <option>Netherlands</option>
-        <option>Australia</option>
-        <option>South Korea</option>
+        <option value="" selected>Country</option>
+        <optgroup label="Americas">
+          <option value="4">United States</option>
+          <option value="3">Canada</option>
+          <option value="3">Mexico</option>
+          <option value="5">Brazil</option>
+        </optgroup>
+        <optgroup label="Europe">
+          <option value="3">United Kingdom</option>
+          <option value="3">Germany</option>
+          <option value="3">France</option>
+          <option value="3">Italy</option>
+          <option value="3">Spain</option>
+          <option value="3">Netherlands</option>
+          <option value="3">Poland</option>
+          <option value="3">Sweden</option>
+          <option value="3">Switzerland</option>
+        </optgroup>
+        <optgroup label="Asia &amp; Oceania">
+          <option value="3">Australia</option>
+          <option value="3">New Zealand</option>
+          <option value="1">South Korea</option>
+          <option value="1">Taiwan</option>
+          <option value="2">Hong Kong</option>
+          <option value="2">Singapore</option>
+          <option value="2">Thailand</option>
+        </optgroup>
+        <optgroup label="Middle East &amp; Africa">
+          <option value="3">United Arab Emirates</option>
+          <option value="3">Saudi Arabia</option>
+          <option value="5">South Africa</option>
+        </optgroup>
       </select>
     </div>
     <div class="calc-row calc-row--2">
-      <label class="field"><input type="text" name="city" value="Seattle" aria-label="City"></label>
-      <label class="field"><input type="text" name="zip" value="98101" aria-label="Postal code"></label>
+      <label class="field"><input type="text" name="city" placeholder="City" aria-label="City"></label>
+      <label class="field"><input type="text" name="zip" placeholder="ZIP" aria-label="Postal code"></label>
     </div>
 
     <h2 class="calc-h">Service fee</h2>
-    <details class="fee" open>
+    <details class="fee">
       <summary>
-        <span class="fee-rate">10%</span>
+        <span class="fee-rate">¥500 flat</span>
         <svg class="fee-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
       </summary>
       <div class="fee-body">
         <p>What's included:</p>
         <ul>
-          <li>Purchasing items on your behalf from Japanese auctions and online stores.</li>
-          <li>Receiving and processing items at the warehouse in Japan.</li>
-          <li>Basic order verification (checking that the correct item was received).</li>
-          <li>Free warehouse storage for a limited period.</li>
-          <li>Package consolidation (combining multiple orders into a single shipment).</li>
-          <li>Standard repacking for international shipping.</li>
-          <li>Preparation of shipping documents and export processing.</li>
-          <li>Customer support throughout the purchasing and shipping process.</li>
+          <li>For every item from the Akebono catalog (music.akebono.world) — approved pilot pricing.</li>
+          <li>Flat ¥500 per lot — no percentage of the item price, no auction surcharge.</li>
+          <li>High-value handling: +3% only on the amount above ¥200,000, capped at ¥20,000 per lot.</li>
+          <li>Purchasing, warehouse handling, verification, consolidation, repacking, export docs and support — included.</li>
+          <li>Free storage and package consolidation into one box.</li>
         </ul>
       </div>
     </details>
 
-    <label class="privnote">
-      <input type="checkbox" name="private_seller" checked>
-      <span><strong>Auction lot from a private seller.</strong> Adds additional
-      <strong>10% surcharge</strong> on the current tariff. Store purchases don't have it.</span>
-    </label>
-
     <h2 class="calc-h">Packing addons</h2>
     <div class="addons">
-      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="1000"> Reinforced cardboard</span><span class="addon-price">¥1,000</span></label>
-      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="1000"> Stretch-film wrap</span><span class="addon-price">¥1,000</span></label>
-      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="2000" checked> Video inspection</span><span class="addon-price">¥2,000</span></label>
-      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="500" checked> Photo report</span><span class="addon-price">¥500</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="cb"> Reinforced cardboard</span><span class="addon-price" data-addon-price="cb">¥1,000</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="sf"> Stretch-film wrap</span><span class="addon-price" data-addon-price="sf">¥1,000</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="vid"> Video inspection</span><span class="addon-price">¥2,000</span></label>
+      <label class="addon"><span class="addon-name"><input type="checkbox" name="addon" value="ph"> Photo report</span><span class="addon-price">¥500</span></label>
     </div>
 
     <h2 class="calc-h">Estimated shipping cost</h2>
-    <div class="estimate">
-      <div class="est-row"><span>EMS shipping</span><span data-est="ems">—</span></div>
-      <div class="est-row"><span>Service fee</span><span data-est="fee">—</span></div>
-      <div class="est-row"><span>Auction surcharge</span><span data-est="surcharge">—</span></div>
-      <div class="est-row"><span>Packing addons</span><span data-est="addons">—</span></div>
-      <div class="est-row est-row--total"><span>Total</span><span data-est="total">—</span></div>
+    <div class="estimate" data-est>
+      <p class="est-empty">Complete all required fields to calculate shipping costs</p>
     </div>
   </form>
+
+  <div class="hunt">
+    <h3>🎯 What gear are you hunting for?</h3>
+    <p>Tell us the model — we check the auctions every day and will email you when it shows up at the right price. Free, no obligation.</p>
+    <div class="hunt-row">
+      <input type="text" placeholder="e.g. Roland Juno-106, serviced, under ¥150k" aria-label="Gear you are hunting for" data-hunt-input>
+      <button type="button" data-hunt-send>Send</button>
+    </div>
+    <p class="hunt-ok" data-hunt-ok hidden>Got it — we're on the hunt. Expect a note from shop@akebono.world.</p>
+  </div>
+
+  <div class="ask">
+    <h3>Questions about the price?</h3>
+    <p>Not sure about a number — or want us to find the same gear cheaper? We watch the auctions every day and will happily hunt for a better deal or a lower-cost shipping route. Asking is free.</p>
+    <div class="ask-btns">
+      <a class="ask-main" href="https://discord.gg/j9aVNZjtcX" target="_blank" rel="noopener">💬 Ask us on Discord</a>
+      <a class="ask-alt" href="mailto:shop@akebono.world">✉️ shop@akebono.world</a>
+    </div>
+    <p class="ask-tiny">We reply within one business day. Tip: paste your quote from the calculator — it has everything we need.</p>
+  </div>
 </div>
 {% endblock content %}
