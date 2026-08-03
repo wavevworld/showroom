@@ -442,17 +442,6 @@
       if (e.target === countrySel || e.target.name === "addon") renderEstimate();
     });
 
-    var huntSend = $("[data-hunt-send]");
-    if (huntSend) {
-      huntSend.addEventListener("click", function () {
-        var query = ($("[data-hunt-input]").value || "").trim();
-        if (!query) return;
-        location.href = "mailto:shop@akebono.world?subject=" + encodeURIComponent("Gear hunt request") +
-          "&body=" + encodeURIComponent(query);
-        $("[data-hunt-ok]").hidden = false;
-      });
-    }
-
     fxListeners.push(renderEstimate);
     renderEstimate();
   }
