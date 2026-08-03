@@ -50,38 +50,42 @@
 
     <h2 class="calc-h">Destination</h2>
     <div class="calc-row">
-      {# Option values are EMS zone columns in the tariff table (showroom.js). #}
+      {# Option values are EMS zone columns in the tariff table (showroom.js).
+         data-days: Japan Post average EMS delivery days from Hokuriku (fetched
+         2026-08); ranges are ours for the city-dependent destinations (KR, HK,
+         US, AU) — Japan Post only offers a per-city lookup there. No attr
+         (South Africa, Other) = no days shown. #}
       <select class="field-select" name="country" aria-label="Country">
         <option value="" selected>Country</option>
         <optgroup label="Americas">
-          <option value="4">United States</option>
-          <option value="3">Canada</option>
-          <option value="3">Mexico</option>
-          <option value="5">Brazil</option>
+          <option value="4" data-days="3–6">United States</option>
+          <option value="3" data-days="7">Canada</option>
+          <option value="3" data-days="12">Mexico</option>
+          <option value="5" data-days="15">Brazil</option>
         </optgroup>
         <optgroup label="Europe">
-          <option value="3">United Kingdom</option>
-          <option value="3">Germany</option>
-          <option value="3">France</option>
-          <option value="3">Italy</option>
-          <option value="3">Spain</option>
-          <option value="3">Netherlands</option>
-          <option value="3">Poland</option>
-          <option value="3">Sweden</option>
-          <option value="3">Switzerland</option>
+          <option value="3" data-days="6">United Kingdom</option>
+          <option value="3" data-days="6">Germany</option>
+          <option value="3" data-days="7">France</option>
+          <option value="3" data-days="10">Italy</option>
+          <option value="3" data-days="12">Spain</option>
+          <option value="3" data-days="9">Netherlands</option>
+          <option value="3" data-days="11">Poland</option>
+          <option value="3" data-days="11">Sweden</option>
+          <option value="3" data-days="8">Switzerland</option>
         </optgroup>
         <optgroup label="Asia &amp; Oceania">
-          <option value="3">Australia</option>
-          <option value="3">New Zealand</option>
-          <option value="1">South Korea</option>
-          <option value="1">Taiwan</option>
-          <option value="2">Hong Kong</option>
-          <option value="2">Singapore</option>
-          <option value="2">Thailand</option>
+          <option value="3" data-days="5–8">Australia</option>
+          <option value="3" data-days="10">New Zealand</option>
+          <option value="1" data-days="2–3">South Korea</option>
+          <option value="1" data-days="3">Taiwan</option>
+          <option value="2" data-days="2–4">Hong Kong</option>
+          <option value="2" data-days="3">Singapore</option>
+          <option value="2" data-days="4">Thailand</option>
         </optgroup>
         <optgroup label="Middle East &amp; Africa">
-          <option value="3">United Arab Emirates</option>
-          <option value="3">Saudi Arabia</option>
+          <option value="3" data-days="10">United Arab Emirates</option>
+          <option value="3" data-days="13">Saudi Arabia</option>
           <option value="5">South Africa</option>
         </optgroup>
         <option value="other">Other country — ask us</option>

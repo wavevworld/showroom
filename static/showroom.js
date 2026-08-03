@@ -401,8 +401,12 @@
       });
       var total = priceSum + fee + ship + pack;
 
-      lastQuote = { kg: kg, ship: ship, fee: fee, pack: pack, total: total };
-      var html = '<div class="est-row"><span>EMS shipping · ' + Math.round(kg * 100) / 100 + " kg</span><span>" + yen(ship) + "</span></div>" +
+      // Japan Post average days for the picked country; single figures get a ~.
+      var days = countrySel.options[countrySel.selectedIndex].dataset.days || "";
+      var daysLabel = days ? " · " + (days.indexOf("–") > -1 ? days : "~" + days) + " days" : "";
+
+      lastQuote = { kg: kg, ship: ship, fee: fee, pack: pack, total: total, days: daysLabel };
+      var html = '<div class="est-row"><span>EMS shipping · ' + Math.round(kg * 100) / 100 + " kg" + daysLabel + "</span><span>" + yen(ship) + "</span></div>" +
         '<div class="est-row"><span>Service fee (¥500 flat' + (fee > 500 * perLot.length ? " +3% over ¥200k" : "") + ")</span><span>" + yen(fee) + "</span></div>";
       if (pack) html += '<div class="est-row"><span>Packing addons</span><span>' + yen(pack) + "</span></div>";
       html += '<div class="est-row est-row--total"><span>Total <span class="est-incl">incl. item price</span></span>' +
@@ -421,7 +425,7 @@
         lines.push(line);
       });
       lines.push("Destination: " + countrySel.options[countrySel.selectedIndex].text);
-      lines.push("EMS shipping: " + yen(lastQuote.ship));
+      lines.push("EMS shipping: " + yen(lastQuote.ship) + (lastQuote.days ? " (" + lastQuote.days.replace(" · ", "") + ")" : ""));
       lines.push("Service fee: " + yen(lastQuote.fee));
       if (lastQuote.pack) lines.push("Packing addons: " + yen(lastQuote.pack));
       lines.push("Total (incl. item price): " + yen(lastQuote.total) + (fxState ? " (" + fxApprox(lastQuote.total) + ")" : ""));
