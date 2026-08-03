@@ -305,9 +305,16 @@
     var estBox = $("[data-est]", calc);
     var countrySel = $('select[name="country"]', calc);
     var items = [{ p: "", w: "", d: ["", "", ""] }];
+    // Numbers of the last successful estimate, for the copy-quote button.
+    var lastQuote = null;
 
     var yen = function (n) { return "¥" + Math.round(n).toLocaleString("en-US"); };
     var packFee = function (kg) { return kg <= 5 ? 500 : kg <= 20 ? 1000 : 1500; };
+    var fxApprox = function (n) {
+      if (!fxState) return "";
+      return "≈ " + fxState.sign +
+        (n / fxState.jpyPerUnit).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
 
     var emsPrice = function (kg, zone) {
       for (var i = 0; i < EMS.length; i++) {
@@ -355,6 +362,13 @@
         el.textContent = packPrice;
       });
 
+      lastQuote = null;
+      if (countrySel.value === "other") {
+        estBox.innerHTML = '<p class="est-empty">We ship there too — ' +
+          '<a href="https://discord.gg/j9aVNZjtcX" target="_blank" rel="noopener">ask us on Discord</a> or email ' +
+          '<a href="mailto:shop@akebono.world">shop@akebono.world</a> and we\'ll quote your country.</p>';
+        return;
+      }
       if (!priceSum || !kg || !zone) {
         estBox.innerHTML = '<p class="est-empty">Complete all required fields to calculate shipping costs</p>';
         return;
@@ -381,20 +395,46 @@
       });
       var total = priceSum + fee + ship + pack;
 
+      lastQuote = { kg: kg, ship: ship, fee: fee, pack: pack, total: total };
       var html = '<div class="est-row"><span>EMS shipping · ' + Math.round(kg * 100) / 100 + " kg</span><span>" + yen(ship) + "</span></div>" +
         '<div class="est-row"><span>Service fee (¥500 flat' + (fee > 500 * perLot.length ? " +3% over ¥200k" : "") + ")</span><span>" + yen(fee) + "</span></div>";
       if (pack) html += '<div class="est-row"><span>Packing addons</span><span>' + yen(pack) + "</span></div>";
-      if (fxState) {
-        html += '<p class="est-fx">≈ ' + fxState.sign +
-          (total / fxState.jpyPerUnit).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "</p>";
-      }
+      if (fxState) html += '<p class="est-fx">' + fxApprox(total) + "</p>";
       html += '<div class="est-row est-row--total"><span>Total</span><span>' + yen(total) + "</span></div>" +
-        '<p class="est-note">*Import duties of the destination country are not included</p>';
+        '<p class="est-note">*Import duties of the destination country are not included</p>' +
+        '<button type="button" class="quote-copy" data-copy-quote>Copy quote</button>';
       estBox.innerHTML = html;
+    };
+
+    var quoteText = function () {
+      var lines = ["Shipping quote — AKEBONO SHOP"];
+      items.forEach(function (it) {
+        if (!(+it.p) && !(+it.w)) return;
+        var line = "Item: " + yen(+it.p || 0) + " · " + (+it.w || 0) + " kg";
+        if (+it.d[0] && +it.d[1] && +it.d[2]) line += " · " + it.d.join("×") + " cm";
+        lines.push(line);
+      });
+      lines.push("Destination: " + countrySel.options[countrySel.selectedIndex].text);
+      lines.push("EMS shipping: " + yen(lastQuote.ship));
+      lines.push("Service fee: " + yen(lastQuote.fee));
+      if (lastQuote.pack) lines.push("Packing addons: " + yen(lastQuote.pack));
+      lines.push("Total: " + yen(lastQuote.total) + (fxState ? " (" + fxApprox(lastQuote.total) + ")" : ""));
+      lines.push("Import duties of the destination country are not included.");
+      lines.push(location.origin + location.pathname);
+      return lines.join("\n");
     };
 
     calc.addEventListener("submit", function (e) { e.preventDefault(); });
     calc.addEventListener("click", function (e) {
+      var copyBtn = e.target.closest("[data-copy-quote]");
+      if (copyBtn) {
+        if (!lastQuote || !navigator.clipboard) return;
+        navigator.clipboard.writeText(quoteText()).then(function () {
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(function () { copyBtn.textContent = "Copy quote"; }, 1200);
+        });
+        return;
+      }
       if (e.target.closest("[data-clear-calc]")) {
         items = [{ p: "", w: "", d: ["", "", ""] }];
         countrySel.value = "";
@@ -441,6 +481,23 @@
     calc.addEventListener("change", function (e) {
       if (e.target === countrySel || e.target.name === "addon") renderEstimate();
     });
+
+    // Prefill from the catalog: /shipping/?p=<yen>&w=<kg>&d=<LxWxH cm>.
+    // Values pass through a numeric filter — anything else becomes an empty field.
+    var params = new URLSearchParams(location.search);
+    if (params.has("p") || params.has("w") || params.has("d")) {
+      var num = function (s) {
+        var n = parseFloat(s);
+        return isFinite(n) && n >= 0 ? String(n) : "";
+      };
+      var dims = (params.get("d") || "").split("x");
+      items = [{
+        p: num(params.get("p")),
+        w: num(params.get("w")),
+        d: [num(dims[0]), num(dims[1]), num(dims[2])]
+      }];
+      renderItems();
+    }
 
     fxListeners.push(renderEstimate);
     renderEstimate();
