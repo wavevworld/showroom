@@ -310,6 +310,12 @@
 
     var yen = function (n) { return "¥" + Math.round(n).toLocaleString("en-US"); };
     var packFee = function (kg) { return kg <= 5 ? 500 : kg <= 20 ? 1000 : 1500; };
+    // Typed garbage and hand-entered negatives (min="0" only guards the spinner)
+    // all collapse to 0 = field not filled.
+    var pos = function (v) {
+      var n = +v;
+      return isFinite(n) && n > 0 ? n : 0;
+    };
     var fxApprox = function (n) {
       if (!fxState) return "";
       return "≈ " + fxState.sign +
@@ -350,8 +356,8 @@
     var renderEstimate = function () {
       var kg = 0, priceSum = 0, perLot = [];
       items.forEach(function (it) {
-        kg += +it.w || 0;
-        var p = +it.p || 0;
+        kg += pos(it.w);
+        var p = pos(it.p);
         priceSum += p;
         if (p > 0) perLot.push(p);
       });
@@ -375,7 +381,7 @@
       }
 
       var oversize = items.some(function (it) {
-        var l = +it.d[0] || 0, w = +it.d[1] || 0, h = +it.d[2] || 0;
+        var l = pos(it.d[0]), w = pos(it.d[1]), h = pos(it.d[2]);
         return l > 150 || (l && l + 2 * (w + h) > 300);
       });
       var ship = kg <= 30 && !oversize ? emsPrice(kg, zone) : null;
@@ -400,7 +406,7 @@
         '<div class="est-row"><span>Service fee (¥500 flat' + (fee > 500 * perLot.length ? " +3% over ¥200k" : "") + ")</span><span>" + yen(fee) + "</span></div>";
       if (pack) html += '<div class="est-row"><span>Packing addons</span><span>' + yen(pack) + "</span></div>";
       if (fxState) html += '<p class="est-fx">' + fxApprox(total) + "</p>";
-      html += '<div class="est-row est-row--total"><span>Total</span><span>' + yen(total) + "</span></div>" +
+      html += '<div class="est-row est-row--total"><span>Total <span class="est-incl">incl. item price</span></span><span>' + yen(total) + "</span></div>" +
         '<p class="est-note">*Import duties of the destination country are not included</p>' +
         '<button type="button" class="quote-copy" data-copy-quote>Copy quote</button>';
       estBox.innerHTML = html;
@@ -409,16 +415,16 @@
     var quoteText = function () {
       var lines = ["Shipping quote — AKEBONO SHOP"];
       items.forEach(function (it) {
-        if (!(+it.p) && !(+it.w)) return;
-        var line = "Item: " + yen(+it.p || 0) + " · " + (+it.w || 0) + " kg";
-        if (+it.d[0] && +it.d[1] && +it.d[2]) line += " · " + it.d.join("×") + " cm";
+        if (!pos(it.p) && !pos(it.w)) return;
+        var line = "Item: " + yen(pos(it.p)) + " · " + pos(it.w) + " kg";
+        if (pos(it.d[0]) && pos(it.d[1]) && pos(it.d[2])) line += " · " + it.d.join("×") + " cm";
         lines.push(line);
       });
       lines.push("Destination: " + countrySel.options[countrySel.selectedIndex].text);
       lines.push("EMS shipping: " + yen(lastQuote.ship));
       lines.push("Service fee: " + yen(lastQuote.fee));
       if (lastQuote.pack) lines.push("Packing addons: " + yen(lastQuote.pack));
-      lines.push("Total: " + yen(lastQuote.total) + (fxState ? " (" + fxApprox(lastQuote.total) + ")" : ""));
+      lines.push("Total (incl. item price): " + yen(lastQuote.total) + (fxState ? " (" + fxApprox(lastQuote.total) + ")" : ""));
       lines.push("Import duties of the destination country are not included.");
       lines.push(location.origin + location.pathname);
       return lines.join("\n");

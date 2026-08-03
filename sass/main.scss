@@ -1184,7 +1184,7 @@ main {
   border-bottom: 1px solid rgba(1, 21, 40, 0.08);
   font-size: 14px;
 
-  span:last-child {
+  > span:last-child {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
@@ -1204,10 +1204,17 @@ main {
   font-size: 17px;
   font-weight: 800;
 
-  span:last-child {
+  > span:last-child {
     font-size: 24px;
     font-weight: 800;
   }
+}
+
+.est-incl {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .est-note {
