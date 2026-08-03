@@ -1,12 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container page-head">
+<div class="container">
+  <div class="page-head calc-page">
   <p class="breadcrumb"><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a></p>
   <h1>{{ page.title }}</h1>
-</div>
 
-<div class="container">
   <form class="calc" data-calc>
     <p class="calc-notice">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13" stroke-linecap="round"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>
@@ -136,6 +135,7 @@
       <a class="ask-alt" href="mailto:shop@akebono.world">✉️ shop@akebono.world</a>
     </div>
     <p class="ask-tiny">We reply within one business day. Tip: paste your quote from the calculator — it has everything we need.</p>
+  </div>
   </div>
 </div>
 {% endblock content %}

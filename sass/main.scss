@@ -911,10 +911,15 @@ main {
   }
 }
 
-// Shipping calculator.
+// Shipping calculator. The whole column — heading included — is centered
+// like in the mockup.
+
+.calc-page {
+  max-width: 640px;
+  margin: 28px auto 0;
+}
 
 .calc {
-  max-width: 640px;
   margin: 0;
 }
 
@@ -1209,7 +1214,6 @@ main {
 // Gear hunt + price questions CTA under the calculator.
 
 .hunt {
-  max-width: 640px;
   margin: 14px 0 0;
   background: #fdfde7;
   border: 1.5px solid #e4e96a;
@@ -1269,7 +1273,6 @@ main {
 }
 
 .ask {
-  max-width: 640px;
   margin: 26px 0 80px;
   background: linear-gradient(112deg, #7b5cf0, #5f3fd3);
   border-radius: 16px;
