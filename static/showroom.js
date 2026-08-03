@@ -405,8 +405,8 @@
       var html = '<div class="est-row"><span>EMS shipping · ' + Math.round(kg * 100) / 100 + " kg</span><span>" + yen(ship) + "</span></div>" +
         '<div class="est-row"><span>Service fee (¥500 flat' + (fee > 500 * perLot.length ? " +3% over ¥200k" : "") + ")</span><span>" + yen(fee) + "</span></div>";
       if (pack) html += '<div class="est-row"><span>Packing addons</span><span>' + yen(pack) + "</span></div>";
-      if (fxState) html += '<p class="est-fx">' + fxApprox(total) + "</p>";
-      html += '<div class="est-row est-row--total"><span>Total <span class="est-incl">incl. item price</span></span><span>' + yen(total) + "</span></div>" +
+      html += '<div class="est-row est-row--total"><span>Total <span class="est-incl">incl. item price</span></span>' +
+        "<span>" + yen(total) + (fxState ? '<span class="est-fx-tot">' + fxApprox(total) + "</span>" : "") + "</span></div>" +
         '<p class="est-note">*Import duties of the destination country are not included</p>' +
         '<button type="button" class="quote-copy" data-copy-quote>Copy quote</button>';
       estBox.innerHTML = html;
@@ -448,6 +448,8 @@
         $('input[name="zip"]', calc).value = "";
         $$('input[name="addon"]', calc).forEach(function (input) { input.checked = false; });
         $$(".chip", calc).forEach(function (c) { c.classList.remove("is-active"); });
+        var examples = $("[data-examples]", calc);
+        if (examples) examples.hidden = false;
         renderItems();
         renderEstimate();
         return;
@@ -503,6 +505,9 @@
         d: [num(dims[0]), num(dims[1]), num(dims[2])]
       }];
       renderItems();
+      // Funnel visitors arrive with their lot filled in — the examples are noise.
+      var examplesBox = $("[data-examples]", calc);
+      if (examplesBox) examplesBox.hidden = true;
     }
 
     fxListeners.push(renderEstimate);

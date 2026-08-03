@@ -1190,12 +1190,12 @@ main {
   }
 }
 
-.est-fx {
-  margin: 0;
-  padding: 8px 0 0;
-  text-align: right;
-  font-size: 13px;
+.est-fx-tot {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--muted);
+  text-align: right;
 }
 
 .est-row--total {
