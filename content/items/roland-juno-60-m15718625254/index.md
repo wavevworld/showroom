@@ -10,6 +10,9 @@ source_url = "https://jp.mercari.com/item/m15718625254"
 brand = "Roland"
 category = "Synths, Keyboards"
 condition = "used"
+# Unit specs (Roland): 1060 x 378 x 113 mm, 12 kg — feed the shipping prefill.
+weight_kg = 12
+dims_cm = "106x38x11"
 bids = 0
 time_left = ""
 +++

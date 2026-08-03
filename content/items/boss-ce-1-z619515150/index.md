@@ -10,6 +10,9 @@ source_url = "https://paypayfleamarket.yahoo.co.jp/item/z619515150"
 brand = "BOSS"
 category = "Effects, Pedals"
 condition = "used"
+# Unit specs (Roland): 260 x 180 x 64 mm, 1.8 kg — feed the shipping prefill.
+weight_kg = 1.8
+dims_cm = "26x18x6"
 bids = 0
 time_left = ""
 +++

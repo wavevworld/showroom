@@ -10,6 +10,9 @@ source_url = "https://paypayfleamarket.yahoo.co.jp/item/s1173195029"
 brand = "Roland"
 category = "Synths, Keyboards"
 condition = "used"
+# Unit specs (Roland): 972 x 246 x 85 mm, 7.5 kg — feed the shipping prefill.
+weight_kg = 7.5
+dims_cm = "97x25x9"
 bids = 0
 time_left = ""
 +++

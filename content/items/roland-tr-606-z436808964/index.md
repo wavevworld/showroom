@@ -10,6 +10,9 @@ source_url = "https://paypayfleamarket.yahoo.co.jp/item/z436808964"
 brand = "Roland"
 category = "Drum Machines"
 condition = "used"
+# Unit specs (Roland): 200 x 146 x 55 mm, ~1 kg — feed the shipping prefill.
+weight_kg = 1
+dims_cm = "20x15x6"
 bids = 0
 time_left = ""
 +++

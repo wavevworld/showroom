@@ -98,7 +98,7 @@
       <a class="btn btn--primary btn--cta" href="{{ config.extra.order_url }}" target="_blank" rel="noopener">Bid or buy on the auction</a>
 
       <div class="buybox-pills">
-        <a class="pill" href="{{ get_url(path="@/shipping.md") }}?p={{ buy }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v9"/></svg> Cost of shipping</a>
+        <a class="pill" href="{{ get_url(path="@/shipping.md") }}?p={{ buy }}{% if page.extra.weight_kg %}&amp;w={{ page.extra.weight_kg }}{% endif %}{% if page.extra.dims_cm %}&amp;d={{ page.extra.dims_cm }}{% endif %}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z"/><path d="M4 7l8 4 8-4M12 11v9"/></svg> Cost of shipping</a>
         <button class="pill stub" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg> Ask a question</button>
       </div>
     </aside>
