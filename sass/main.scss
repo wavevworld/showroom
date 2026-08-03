@@ -1036,12 +1036,13 @@ main {
   cursor: pointer;
 }
 
+// minmax(0, …) lets the tracks shrink below the number inputs' intrinsic width.
 .calc-row--2 {
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 }
 
 .calc-row--3 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .field {
