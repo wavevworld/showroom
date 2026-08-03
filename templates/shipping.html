@@ -24,7 +24,10 @@
 
     <div class="calc-sect-head">
       <h2>Item</h2>
-      <button type="button" class="add-item" data-add-item>+ Add item</button>
+      <span class="calc-actions">
+        <button type="button" class="calc-clear" data-clear-calc>Clear all</button>
+        <button type="button" class="add-item" data-add-item>+ Add item</button>
+      </span>
     </div>
     {# The first item is static so the form shows up with JS disabled; the
        calculator re-renders this container with the same markup. #}

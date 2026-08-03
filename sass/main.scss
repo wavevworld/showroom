@@ -981,7 +981,14 @@ main {
   }
 }
 
-.add-item {
+.calc-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.add-item,
+.calc-clear {
   background: none;
   border: none;
   padding: 0;
@@ -992,6 +999,10 @@ main {
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
+}
+
+.calc-clear {
+  color: var(--muted);
 }
 
 .calc-row {

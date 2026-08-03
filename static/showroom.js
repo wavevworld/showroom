@@ -395,6 +395,17 @@
 
     calc.addEventListener("submit", function (e) { e.preventDefault(); });
     calc.addEventListener("click", function (e) {
+      if (e.target.closest("[data-clear-calc]")) {
+        items = [{ p: "", w: "", d: ["", "", ""] }];
+        countrySel.value = "";
+        $('input[name="city"]', calc).value = "";
+        $('input[name="zip"]', calc).value = "";
+        $$('input[name="addon"]', calc).forEach(function (input) { input.checked = false; });
+        $$(".chip", calc).forEach(function (c) { c.classList.remove("is-active"); });
+        renderItems();
+        renderEstimate();
+        return;
+      }
       if (e.target.closest("[data-add-item]")) {
         items.push({ p: "", w: "", d: ["", "", ""] });
         renderItems();
