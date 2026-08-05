@@ -1278,7 +1278,8 @@ main {
   margin-top: 14px;
 }
 
-.ask-main {
+// Scoped under .ask so the buttons beat `.page-head a` / `.prose a` on color.
+.ask .ask-main {
   background: var(--green);
   color: var(--navy);
   border-radius: 999px;
@@ -1292,7 +1293,7 @@ main {
   }
 }
 
-.ask-alt {
+.ask .ask-alt {
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #fff;
   border-radius: 999px;
@@ -1323,7 +1324,7 @@ main {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1fr 200px 200px;
+  grid-template-columns: 1fr 200px 200px 200px;
   gap: 40px;
   padding-bottom: 36px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);

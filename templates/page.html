@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container page-head">
-  <p class="breadcrumb"><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a></p>
-  <h1>{{ page.title }}</h1>
-</div>
-
 <div class="container">
-  <article class="prose">
-    {{ page.content | safe }}
-  </article>
+  <div class="calc-page">
+    <div class="page-head">
+      <p class="breadcrumb"><a href="{{ get_url(path="@/_index.md") }}">← Back to catalog</a></p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    </div>
+
+    <article class="prose">
+      {{ page.content | safe }}
+    </article>
+  </div>
 </div>
 {% endblock content %}
