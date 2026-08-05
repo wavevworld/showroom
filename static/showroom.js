@@ -118,22 +118,34 @@
     var thumbsDown = $("[data-thumbs-down]", gallery);
     var index = 0;
 
+    // The strip is a column on desktop and a row on mobile (the 960px
+    // breakpoint flips flex-direction); scroll along whichever axis is live.
+    var thumbsRow = function () {
+      return getComputedStyle(thumbsBox).flexDirection === "row";
+    };
+
     var updateThumbArrows = function () {
       if (!thumbsBox || !thumbsUp || !thumbsDown) return;
-      var overflows = thumbsBox.scrollHeight > thumbsBox.clientHeight + 2;
+      var overflows = thumbsRow()
+        ? thumbsBox.scrollWidth > thumbsBox.clientWidth + 2
+        : thumbsBox.scrollHeight > thumbsBox.clientHeight + 2;
       thumbsUp.hidden = !overflows;
       thumbsDown.hidden = !overflows;
     };
 
-    // Page the strip by its visible height; wrap around at the ends.
+    // Page the strip by its visible size; wrap around at the ends.
     var pageThumbs = function (dir) {
-      var max = thumbsBox.scrollHeight - thumbsBox.clientHeight;
+      var horiz = thumbsRow();
+      var span = horiz ? thumbsBox.clientWidth : thumbsBox.clientHeight;
+      var max = (horiz ? thumbsBox.scrollWidth : thumbsBox.scrollHeight) - span;
       if (max <= 0) return;
-      var top = thumbsBox.scrollTop;
+      var start = horiz ? thumbsBox.scrollLeft : thumbsBox.scrollTop;
       var target;
-      if (dir > 0) target = top >= max - 2 ? 0 : Math.min(top + thumbsBox.clientHeight, max);
-      else target = top <= 2 ? max : Math.max(top - thumbsBox.clientHeight, 0);
-      thumbsBox.scrollTo({ top: target, behavior: "smooth" });
+      if (dir > 0) target = start >= max - 2 ? 0 : Math.min(start + span, max);
+      else target = start <= 2 ? max : Math.max(start - span, 0);
+      var opts = { behavior: "smooth" };
+      opts[horiz ? "left" : "top"] = target;
+      thumbsBox.scrollTo(opts);
     };
 
     var show = function (i) {
