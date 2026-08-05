@@ -1506,6 +1506,9 @@ main {
     order: 2;
     height: auto;
     min-height: 0;
+    // min-content of the inflexible thumb row is the full strip width; without
+    // this the 1fr track grows past the viewport and the page scrolls sideways.
+    min-width: 0;
   }
 
   .thumbs-arrow {
