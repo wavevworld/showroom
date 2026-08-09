@@ -383,7 +383,7 @@
       lastQuote = null;
       if (countrySel.value === "other") {
         estBox.innerHTML = '<p class="est-empty">We ship there too — ' +
-          '<a href="https://discord.gg/j9aVNZjtcX" target="_blank" rel="noopener">ask us on Discord</a> or email ' +
+          '<a href="https://discord.gg/849XVpd26x" target="_blank" rel="noopener">ask us on Discord</a> or email ' +
           '<a href="mailto:shop@akebono.world">shop@akebono.world</a> and we\'ll quote your country.</p>';
         return;
       }
