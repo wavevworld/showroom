@@ -1,7 +1,7 @@
 +++
 title = "Roland Juno-60"
 description = "Roland's 1982 classic — six DCO voices through the legendary Juno chorus, 61 keys. Every key sound-tested, all controls responsive."
-date = 2026-07-29
+date = 2026-08-11
 
 [extra]
 price_current = "¥360,581"
