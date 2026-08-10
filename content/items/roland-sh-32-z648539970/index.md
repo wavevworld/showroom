@@ -1,6 +1,6 @@
 +++
 title = "Roland SH-32"
-description = "Desktop synthesizer module, 2002. 32 voices, four-part multitimbral, TR-808/909 drum kits and an arpeggiator. Unit, adaptor and manual included."
+description = "Desktop synthesizer module, 2002. 32 voices, four-part multitimbral, two oscillators per part, TR-808/909 drum kits, arpeggiator and DSP effects."
 date = 2026-08-06
 
 [extra]
@@ -17,40 +17,21 @@ bids = 0
 time_left = ""
 +++
 
-Desktop synthesizer module, released 2002. 32-voice polyphony, four-part
-multitimbral, two oscillators per part. Panel of knobs and sliders for real-time
-editing, drum kits sampled from the TR-808 and TR-909, arpeggiator and a DSP
-effects section.
-
 From the seller:
 
 A popular sound-module type synthesizer from Roland. It is characterised by an
 analog-like sound, and is a model recommended for DTM and music production.
 
-Condition of the item:
+Condition of the item. It is a used item, but there are few fine scratches and it
+is a very good example. There is a crack in the tip of the EQ knob, but it can be
+used without problem. Operation checked. Please check the details of the
+condition in the images. If you would like, I will post additional photographs —
+please feel free to ask.
 
-- It is a used item, but there are few fine scratches and it is a very good
-  example.
-- There is a crack in the tip of the EQ knob, but it can be used without problem.
-- Operation checked.
-- Please check the details of the condition in the images.
-- If you would like, I will post additional photographs. Please feel free to ask.
+Accessories: main unit, AC adaptor, instruction manual.
 
-Accessories:
+Item details: model number SH-32, a sound-module type synthesizer made by Roland,
+recommended for DTM, music production and live use.
 
-- Main unit
-- AC adaptor
-- Instruction manual
-
-Item details:
-
-- Model number: SH-32
-- Sound-module type synthesizer
-- Made by Roland
-- Recommended for DTM, music production and live use
-
-Features:
-
-- The appeal is its vintage-style sound
-- Compact, yet full-scale sound design is possible
-- Suited to a wide range of genres
+Features: the appeal is its vintage-style sound; compact, yet full-scale sound
+design is possible; suited to a wide range of genres.

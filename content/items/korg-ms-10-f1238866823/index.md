@@ -17,11 +17,6 @@ bids = 0
 time_left = ""
 +++
 
-Monophonic analog synthesizer, released 1978. 32 keys. One VCO (sawtooth, square
-and triangle waves plus white noise), one low-pass filter with resonance strong
-enough to self-oscillate, one VCA, one envelope generator and one LFO, patchable
-from the front panel.
-
 From the seller:
 
 Korg MS-10, used. A 1-VCO, 32-key monophonic analog synthesizer released in 1978.

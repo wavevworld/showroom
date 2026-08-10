@@ -17,11 +17,6 @@ bids = 0
 time_left = ""
 +++
 
-Monophonic analog synthesizer, produced 1978–1979. 37 keys. Two VCOs with a
-square-wave sub-oscillator, a resonant low-pass filter, one envelope generator
-and an LFO, with one slider or knob per parameter. Genuine soft case and manual
-included.
-
 From the seller:
 
 Working item. Roland SH-2 analog synthesizer, with genuine soft case. Manual
