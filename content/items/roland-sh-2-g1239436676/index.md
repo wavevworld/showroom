@@ -1,6 +1,6 @@
 +++
 title = "Roland SH-2"
-description = "Roland's two-oscillator SH — a sub-oscillator on top of that, and no menus anywhere. Plays normally, with the original soft case and manual."
+description = "Monophonic analog synthesizer, 1978. 37 keys, two VCOs plus a sub-oscillator, resonant low-pass filter. Original soft case and manual included."
 date = 2026-08-08
 
 [extra]
@@ -17,21 +17,39 @@ bids = 0
 time_left = ""
 +++
 
-The SH-2 is the one in the SH line with two oscillators — plus a square-wave
-sub-oscillator under them, which is where its famously heavy bass comes from.
-37 keys, a resonant low-pass filter, and one slider per parameter across the
-whole panel.
+Monophonic analog synthesizer, produced 1978–1979. 37 keys. Two VCOs with a
+square-wave sub-oscillator, a resonant low-pass filter, one envelope generator
+and an LFO, with one slider or knob per parameter. Genuine soft case and manual
+included.
 
-Included: the original Roland soft case and the owner's manual.
+From the seller:
 
-Condition: no large or obvious damage. There is a faint mark on the chassis
-that looks like it may once have been writing — light enough not to read as a
-blemish, but the seller flags it. The AC inlet looks slightly distorted in the
-photos; the seller plugged it in several times and found no difficulty and no
-fault. The soft case has a partly broken zip and will not close completely. The
-manual is age-yellowed with minor damage but perfectly usable.
+Working item. Roland SH-2 analog synthesizer, with genuine soft case. Manual
+included.
 
-Function: powered up, played from the keyboard, and run through the basic panel
-controls in August 2026 — normal within that scope. Nothing beyond that was
-tested, and the seller offers no guarantee of full function on an instrument
-this old.
+I powered it on, produced sound from the keyboard and carried out a basic
+operation check with the setting dials; within that scope it played and operated
+normally. I have not done anything beyond that. There are no large, conspicuous
+scratches (please check with the photographs). There is a place on the chassis
+where there appears to be a faint trace of writing or something similar. It is
+faint enough that I do not think it will bother you, but I am mentioning it just
+in case.
+
+The soft case has a fault in part of the zip and does not close completely.
+
+As you can see in the photograph, the plug section of the power inlet looks
+distorted. I actually inserted it several times and checked, and within that
+scope no particular difficulty of insertion or fault occurred.
+
+The operation check described in the item description was as of August 2026.
+Also, I will send it treated as fragile, but it is conceivable that it will
+receive shocks during transport, and in any case it is very old equipment, so I
+cannot give a complete guarantee of operation. Returns for that reason are not
+possible. Please bid only if you can accept this.
+
+The instruction manual has age-related yellowing and slight damage as shown in
+the photograph. As a whole it is in a condition with no problem for practical use.
+
+Please bid on the premise that this is a used item. Please judge the rest of the
+condition from the photographs. I have checked it over, but please forgive me if
+there are fine scratches or dirt I have overlooked.

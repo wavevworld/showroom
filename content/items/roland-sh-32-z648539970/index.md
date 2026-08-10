@@ -1,6 +1,6 @@
 +++
 title = "Roland SH-32"
-description = "Roland's compact desktop SH — 32 voices, four parts, knobs everywhere and TR-808/909 drums on board. Clean unit with adapter and manual."
+description = "Desktop synthesizer module, 2002. 32 voices, four-part multitimbral, TR-808/909 drum kits and an arpeggiator. Unit, adaptor and manual included."
 date = 2026-08-06
 
 [extra]
@@ -17,16 +17,40 @@ bids = 0
 time_left = ""
 +++
 
-A 2002 desktop module that borrows the SH name and the hands-on layout rather
-than the circuits: 32 voices of Roland's Wave Acceleration synthesis across four
-multitimbral parts, with a full panel of knobs and sliders for real-time
-editing. Drum kits sampled from the TR-808 and TR-909 sit alongside the synth
-sounds, and there is an arpeggiator and a DSP effects section. Digital, not
-analog — but built to be played by hand, not through menus.
+Desktop synthesizer module, released 2002. 32-voice polyphony, four-part
+multitimbral, two oscillators per part. Panel of knobs and sliders for real-time
+editing, drum kits sampled from the TR-808 and TR-909, arpeggiator and a DSP
+effects section.
 
-Included: the unit, its AC adaptor and the manual.
+From the seller:
 
-Condition: very good — few small marks anywhere on the body. The tip of one EQ
-knob is cracked; it works normally.
+A popular sound-module type synthesizer from Roland. It is characterised by an
+analog-like sound, and is a model recommended for DTM and music production.
 
-Function: tested and working.
+Condition of the item:
+
+- It is a used item, but there are few fine scratches and it is a very good
+  example.
+- There is a crack in the tip of the EQ knob, but it can be used without problem.
+- Operation checked.
+- Please check the details of the condition in the images.
+- If you would like, I will post additional photographs. Please feel free to ask.
+
+Accessories:
+
+- Main unit
+- AC adaptor
+- Instruction manual
+
+Item details:
+
+- Model number: SH-32
+- Sound-module type synthesizer
+- Made by Roland
+- Recommended for DTM, music production and live use
+
+Features:
+
+- The appeal is its vintage-style sound
+- Compact, yet full-scale sound design is possible
+- Suited to a wide range of genres
