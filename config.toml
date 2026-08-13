@@ -22,6 +22,11 @@ rate_margin = 0.98
 # Where the "Bid or buy" CTA sends people to place an order.
 order_url = "https://my.akebono.world/shop/orders"
 
+# GA4 measurement ID of the web data stream (looks like "G-XXXXXXXXXX"). Leave
+# it empty and no tag is emitted at all; `zola serve` previews never send hits
+# either, so the numbers only ever count real visitors.
+google_analytics = "G-4H9M5D31LM"
+
 # Currencies for the ≈ prices and the header selector; first entry is the
 # default. Adding a currency is one more block here, no code changes.
 [[extra.currencies]]

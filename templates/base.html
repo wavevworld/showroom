@@ -4,6 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
+    {# Google Analytics 4. Skipped when no ID is configured, and skipped on
+       `zola serve` (which rewrites base_url to 127.0.0.1) so local previews
+       stay out of the reports. #}
+    {% set ga_id = config.extra.google_analytics | default(value="") %}
+    {% if ga_id and config.base_url is not starting_with("http://127.0.0.1") %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ ga_id }}');
+    </script>
+    {% endif %}
+
     {% if page %}
       {% set current_title = page.title | default(value=config.title) %}
       {% if current_title == config.title %}
