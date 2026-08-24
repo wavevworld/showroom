@@ -30,6 +30,10 @@ archive.sh              archives lots that are gone (see below)
 specs.toml              unit dims/weights per model — copy into new lot cards
 ```
 
+The home-page banner shows the lot with `hero = true` in its `[extra]` (falls
+back to the newest lot by date). Move the flag to change the banner — don't
+juggle dates.
+
 A lot's `index.md` carries the lot data in `[extra]`: `price_current`,
 `price_buyout`, `source_url` (the original marketplace listing, shown as
 "Item link" on the item page), plus `brand`, `category`, `condition`

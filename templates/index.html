@@ -9,8 +9,12 @@
       <h1>Vintage synthesizers<br>from Japanese auctions</h1>
       {{ section.content | safe }}
     </div>
+    {# The banner lot: the one flagged hero = true, else the newest by date. #}
     {% set_global hero_cover = "" %}
-    {% set first_item = items.pages | first %}
+    {% set_global first_item = items.pages | first %}
+    {% for it in items.pages %}
+      {% if it.extra.hero %}{% set_global first_item = it %}{% endif %}
+    {% endfor %}
     {% if first_item %}
       {% for asset in first_item.assets | sort %}
         {% if hero_cover == "" and asset is matching("(?i)[.](jpe?g|png|webp|avif|svg)$") %}

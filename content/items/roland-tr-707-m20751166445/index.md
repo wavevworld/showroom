@@ -1,7 +1,7 @@
 +++
 title = "Roland TR-707"
 description = "Digital drum machine, 1985. 15 PCM drum sounds, 64 patterns, individual outputs per voice, DIN sync and MIDI. Powers on and runs; the included third-party power adapter has a slightly unreliable contact."
-date = 2026-08-18
+date = 2026-08-17
 
 [extra]
 price_current = "¥120,000"

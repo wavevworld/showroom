@@ -1,7 +1,7 @@
 +++
 title = "Yamaha DX7"
 description = "Digital FM synthesizer, 1983. 61 keys, 16-voice polyphony, six operators and 32 algorithms, cartridge slot and MIDI. Sound, MIDI and cartridge I/O verified, fresh backup battery; original hard case included."
-date = 2026-08-15
+date = 2026-08-14
 
 [extra]
 price_current = "¥64,800"

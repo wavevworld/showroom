@@ -1,7 +1,7 @@
 +++
 title = "Roland TR-606"
 description = "Analog drum machine, 1981. Seven analog voices, 16-step sequencer, 32 patterns, DIN sync. Powers up on adapter and batteries, outputs and knobs respond; scratchy volume pot, sold as-is with the manual."
-date = 2026-08-19
+date = 2026-08-18
 
 [extra]
 price_current = "¥57,300"

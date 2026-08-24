@@ -1,7 +1,7 @@
 +++
 title = "Roland SH-101"
 description = "Monophonic analog synthesizer, 1982. 32 keys, one VCO with a sub-oscillator into a resonant low-pass filter, built-in sequencer and arpeggiator. Clean one-owner unit with only light wear; power adapter included."
-date = 2026-08-23
+date = 2026-08-22
 
 [extra]
 price_current = "¥200,000"

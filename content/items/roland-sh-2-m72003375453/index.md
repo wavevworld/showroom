@@ -1,7 +1,7 @@
 +++
 title = "Roland SH-2"
 description = "Monophonic analog synthesizer, 1978. 37 keys, two VCOs plus a sub-oscillator for an effectively three-oscillator voice, resonant low-pass filter. Fully working, verified and clean; original hard case included."
-date = 2026-08-24
+date = 2026-08-23
 
 [extra]
 price_current = "¥200,000"

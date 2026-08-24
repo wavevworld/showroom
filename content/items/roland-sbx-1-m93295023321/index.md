@@ -1,7 +1,7 @@
 +++
 title = "Roland SBX-1"
 description = "Multi-format sync box from Roland's AIRA line, 2015. Bridges MIDI, DIN Sync 24/48, USB and CV/Gate, with any input or the internal clock as master. Unused parallel import, opened only to check the contents; AC adapter included."
-date = 2026-08-20
+date = 2026-08-19
 
 [extra]
 price_current = "¥67,900"

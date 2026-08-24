@@ -4,6 +4,7 @@ description = "Polyphonic analog synthesizer, 1984. 61 keys, six DCO voices, the
 date = 2026-08-10
 
 [extra]
+hero = true
 price_current = "¥201,270"
 price_buyout = "¥201,270"
 source_url = "https://auctions.yahoo.co.jp/jp/auction/m1234018950"
