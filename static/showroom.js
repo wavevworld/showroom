@@ -21,8 +21,12 @@
     var cards = $$(".card", grid);
     var filters = $("[data-filters]");
     var empty = $("[data-empty]");
+    var pager = $("[data-pager]");
     var minInput = filters && $("[data-min]", filters);
     var maxInput = filters && $("[data-max]", filters);
+
+    var PAGE_SIZE = 12;
+    var page = 0;
 
     var checkedValues = function (name) {
       return $$('input[name="' + name + '"]:checked', filters).map(function (i) { return i.value; });
@@ -48,7 +52,7 @@
         return (min === null || v >= min) && (max === null || v <= max);
       };
 
-      var shown = 0;
+      var matching = [];
       cards.forEach(function (card) {
         var d = card.dataset;
         var ok = true;
@@ -63,11 +67,55 @@
           else if (basis === "buyout") ok = inRange(buy);
           else ok = inRange(cur) || inRange(buy);
         }
-        card.classList.toggle("is-hidden", !ok);
-        if (ok) shown++;
+        if (ok) matching.push(card);
+        else card.classList.add("is-hidden");
       });
 
-      if (empty) empty.hidden = shown > 0;
+      // Filters can shrink the result set below the current page.
+      var pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
+      if (page >= pages) page = pages - 1;
+      var start = page * PAGE_SIZE;
+      matching.forEach(function (card, i) {
+        card.classList.toggle("is-hidden", i < start || i >= start + PAGE_SIZE);
+      });
+
+      if (empty) empty.hidden = matching.length > 0;
+      renderPager(matching.length);
+    };
+
+    var renderPager = function (total) {
+      if (!pager) return;
+      var pages = Math.ceil(total / PAGE_SIZE);
+      pager.hidden = pages < 2;
+      pager.innerHTML = "";
+      if (pages < 2) return;
+      var mk = function (label, target, opts) {
+        opts = opts || {};
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pager-btn" + (opts.current ? " is-current" : "");
+        if (opts.current) b.setAttribute("aria-current", "page");
+        if (opts.label) b.setAttribute("aria-label", opts.label);
+        b.disabled = !!opts.disabled;
+        b.textContent = label;
+        if (!b.disabled && !opts.current) {
+          b.addEventListener("click", function () {
+            page = target;
+            apply();
+            grid.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
+        pager.appendChild(b);
+      };
+      mk("←", page - 1, { disabled: page === 0, label: "Previous page" });
+      for (var p = 0; p < pages; p++) mk(String(p + 1), p, { current: p === page });
+      mk("→", page + 1, { disabled: page === pages - 1, label: "Next page" });
+    };
+
+    // Any change of filters or search starts over from the first page.
+    var applyFresh = function () {
+      page = 0;
+      apply();
     };
 
     var clearAll = function () {
@@ -79,20 +127,20 @@
         if (maxInput) maxInput.value = "";
       }
       if (searchInput) searchInput.value = "";
-      apply();
+      applyFresh();
     };
 
     if (searchForm) {
       searchForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        apply();
+        applyFresh();
       });
     }
-    if (searchInput) searchInput.addEventListener("input", apply);
+    if (searchInput) searchInput.addEventListener("input", applyFresh);
     if (filters) {
-      filters.addEventListener("change", apply);
+      filters.addEventListener("change", applyFresh);
       var applyBtn = $("[data-apply]", filters);
-      if (applyBtn) applyBtn.addEventListener("click", apply);
+      if (applyBtn) applyBtn.addEventListener("click", applyFresh);
     }
     $$("[data-clear]").forEach(function (btn) {
       btn.addEventListener("click", clearAll);
@@ -100,10 +148,10 @@
 
     // Arriving from a search on another page: /?q=...
     var q = new URLSearchParams(location.search).get("q");
-    if (q && searchInput) {
-      searchInput.value = q;
-      apply();
-    }
+    if (q && searchInput) searchInput.value = q;
+
+    // First render: cut the full grid down to page one.
+    apply();
   }
 
   // --- Item page: gallery ----------------------------------------------
