@@ -8,7 +8,7 @@
 </div>
 
 <div class="container">
-  <section class="grid grid--sold" aria-label="Sold instruments">
+  <section class="grid grid--sold" aria-label="Archived listings">
     {% for it in section.pages %}
     {% set_global cover = "" %}
     {% for asset in it.assets | sort %}
@@ -21,7 +21,7 @@
       <div class="card-media"><img src="{{ get_url(path=cover) }}" alt="{{ it.title }}" loading="lazy"></div>
       {% endif %}
       <div class="card-body">
-        <span class="badge badge--sold">Sold</span>
+        <span class="badge badge--sold">Ended</span>
         <h2 class="card-title">{{ it.title }}</h2>
         <p class="card-desc">{{ it.description }}</p>
       </div>

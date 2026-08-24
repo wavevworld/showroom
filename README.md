@@ -26,7 +26,7 @@ templates/              all templates (base, catalog, item, sold, page, 404)
 sass/main.scss          the whole design; palette variables at the top
 static/fonts/           Inter TTFs (@font-face, self-hosted)
 static/showroom.js      search + filters + gallery, vanilla JS
-sold.sh                 archives sold lots (see below)
+archive.sh              archives lots that are gone (see below)
 ```
 
 A lot's `index.md` carries the lot data in `[extra]`: `price_current`,
@@ -89,10 +89,11 @@ content/items/roland-jupiter-8-70101/
   02.jpg
 ```
 
-Archive sold lots — never delete them, run:
+When a listing ends at the source (sold, withdrawn, auction expired) — archive
+the lot, never delete it, run:
 
 ```
-./sold.sh <slug> [<slug>...]
+./archive.sh <slug> [<slug>...]
 ```
 
 The script moves the bundle to `content/sold/`, shrinks the first photo to a single

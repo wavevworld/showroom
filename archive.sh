@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Archive sold lots: move the bundle from content/items/ to content/sold/,
+# Archive lots that are no longer available at the source (sold, withdrawn,
+# auction expired): move the bundle from content/items/ to content/sold/,
 # shrink its photos to a single thumbnail, and keep the old URL alive
 # with a redirect (front-matter alias).
 #

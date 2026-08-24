@@ -2,6 +2,7 @@
 title = "Roland AP-2 Phase II"
 description = "Roland's vintage Phase II phaser — verified working, no noticeable scratches or stains."
 date = 2026-07-24
+aliases = ["/items/roland-ap-2-z621128716/"]
 
 [extra]
 price_current = "¥32,285"

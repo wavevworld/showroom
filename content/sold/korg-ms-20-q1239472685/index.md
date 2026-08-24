@@ -2,6 +2,7 @@
 title = "Korg MS-20"
 description = "Semi-modular monophonic analog synthesizer, 1978. 37 keys, two VCOs, self-oscillating high-pass and low-pass filters, patch panel and external signal processor."
 date = 2026-08-09
+aliases = ["/items/korg-ms-20-q1239472685/"]
 
 [extra]
 price_current = "¥125,000"
