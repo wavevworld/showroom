@@ -1,5 +1,5 @@
 +++
-title = "Boss PH-1"
+title = "BOSS PH-1"
 description = "Phaser pedal from June 1979 — early silver-screw, skeleton-switch Boss. Factory-serviced by Roland, running two of the legendary Raytheon RC3403ADB op-amps; fully working, with the warm organic sweep of the first phasers."
 date = 2026-08-24T11:00:00
 
@@ -7,7 +7,7 @@ date = 2026-08-24T11:00:00
 price_current = "¥22,069"
 price_buyout = "¥22,069"
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z667483658"
-brand = "Boss"
+brand = "BOSS"
 category = "Effects, Pedals"
 condition = "used"
 # Unit specs (Boss compact standard): 73 x 129 x 59 mm, ~0.4 kg — feed the shipping prefill.
