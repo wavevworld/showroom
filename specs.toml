@@ -1,0 +1,80 @@
+# Unit dimensions and weights for lot cards — manufacturer specs, not the
+# packed shipping size. Copy dims_cm / weight_kg into a lot's [extra] when
+# writing a card (they feed the shipping-calculator prefill on the item page).
+# Add a model here the first time a lot of it appears; verify against the
+# maker's spec sheet, and note the source if it isn't the manufacturer's page.
+
+[boss-ce-1]
+dims_mm = "260 x 180 x 64"
+dims_cm = "26x18x6"
+weight_kg = 1.8
+
+[korg-ms-10]
+dims_mm = "499 x 309 x 249"
+dims_cm = "50x31x25"
+weight_kg = 6.0
+
+[korg-ms-20]
+# Korg owner's manual.
+dims_mm = "560 x 300 x 249"
+dims_cm = "56x30x25"
+weight_kg = 7.7
+
+[roland-alpha-juno-2]
+dims_mm = "972 x 246 x 85"
+dims_cm = "97x25x9"
+weight_kg = 7.5
+
+[roland-juno-60]
+dims_mm = "1060 x 378 x 113"
+dims_cm = "106x38x11"
+weight_kg = 12
+
+[roland-juno-106]
+dims_mm = "992 x 320 x 120"
+dims_cm = "99x32x12"
+weight_kg = 10
+
+[roland-sbx-1]
+# Roland/AIRA retail listings (B&H, Sweetwater).
+dims_mm = "220 x 135 x 52"
+dims_cm = "22x14x5"
+weight_kg = 0.8
+
+[roland-sh-101]
+# Roland support: 570 x 311 x 80 mm, 4.1 kg without batteries.
+dims_mm = "570 x 311 x 80"
+dims_cm = "57x31x8"
+weight_kg = 4.1
+
+[roland-sh-2]
+dims_mm = "670 x 305 x 100"
+dims_cm = "67x31x10"
+weight_kg = 6.9
+
+[roland-sh-32]
+dims_mm = "303 x 228 x 91.5"
+dims_cm = "30x23x9"
+weight_kg = 1.9
+
+[roland-tr-606]
+dims_mm = "200 x 146 x 55"
+dims_cm = "20x15x6"
+weight_kg = 1
+
+[roland-tr-707]
+# Roland support: 380 x 250 x 73 mm, 1.5 kg.
+dims_mm = "380 x 250 x 73"
+dims_cm = "38x25x7"
+weight_kg = 1.5
+
+[yamaha-cs-30]
+# Yamaha owner's manual.
+dims_mm = "978 x 330 x 173"
+dims_cm = "98x33x17"
+weight_kg = 15
+
+[yamaha-dx7]
+dims_mm = "1018 x 326 x 102"
+dims_cm = "102x33x10"
+weight_kg = 14.2

@@ -27,6 +27,7 @@ sass/main.scss          the whole design; palette variables at the top
 static/fonts/           Inter TTFs (@font-face, self-hosted)
 static/showroom.js      search + filters + gallery, vanilla JS
 archive.sh              archives lots that are gone (see below)
+specs.toml              unit dims/weights per model — copy into new lot cards
 ```
 
 A lot's `index.md` carries the lot data in `[extra]`: `price_current`,
