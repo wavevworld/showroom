@@ -9,6 +9,12 @@ dims_mm = "260 x 180 x 64"
 dims_cm = "26x18x6"
 weight_kg = 1.8
 
+[boss-ph-1]
+# Boss compact standard enclosure.
+dims_mm = "73 x 129 x 59"
+dims_cm = "7x13x6"
+weight_kg = 0.4
+
 [korg-ms-10]
 dims_mm = "499 x 309 x 249"
 dims_cm = "50x31x25"
@@ -25,6 +31,12 @@ dims_mm = "972 x 246 x 85"
 dims_cm = "97x25x9"
 weight_kg = 7.5
 
+[roland-d-50]
+# Roland support: 974 x 332.5 x 94 mm, 10.7 kg.
+dims_mm = "974 x 332.5 x 94"
+dims_cm = "97x33x9"
+weight_kg = 10.7
+
 [roland-juno-60]
 dims_mm = "1060 x 378 x 113"
 dims_cm = "106x38x11"
@@ -34,6 +46,30 @@ weight_kg = 12
 dims_mm = "992 x 320 x 120"
 dims_cm = "99x32x12"
 weight_kg = 10
+
+[roland-jx-8p]
+# Roland support: 977 x 375 x 92 mm, 11.5 kg.
+dims_mm = "977 x 375 x 92"
+dims_cm = "98x38x9"
+weight_kg = 11.5
+
+[roland-mc-202]
+# Roland support: 343 x 204 x 55 mm, 1.35 kg with batteries.
+dims_mm = "343 x 204 x 55"
+dims_cm = "34x20x6"
+weight_kg = 1.35
+
+[roland-r-8m]
+# Roland support: 1U rack.
+dims_mm = "482 x 358 x 45"
+dims_cm = "48x36x5"
+weight_kg = 4.5
+
+[roland-re-501]
+# Retail listings (~16 x 11.5 x 7 in, ~23 lb) — no official page found.
+dims_mm = "406 x 292 x 178"
+dims_cm = "41x29x18"
+weight_kg = 10.5
 
 [roland-sbx-1]
 # Roland/AIRA retail listings (B&H, Sweetwater).
@@ -57,10 +93,21 @@ dims_mm = "303 x 228 x 91.5"
 dims_cm = "30x23x9"
 weight_kg = 1.9
 
+[roland-tb-303]
+dims_mm = "300 x 146 x 55"
+dims_cm = "30x15x6"
+weight_kg = 1
+
 [roland-tr-606]
 dims_mm = "200 x 146 x 55"
 dims_cm = "20x15x6"
 weight_kg = 1
+
+[roland-tr-66]
+# Community references (soundprogramming/synthpedia) — no official page found.
+dims_mm = "230 x 267 x 162"
+dims_cm = "23x27x16"
+weight_kg = 4
 
 [roland-tr-707]
 # Roland support: 380 x 250 x 73 mm, 1.5 kg.
