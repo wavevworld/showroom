@@ -4,8 +4,8 @@ description = "Monophonic analog synthesizer, 1978. 32 keys, one VCO, self-oscil
 date = 2026-08-07
 
 [extra]
-price_current = "¥134,800"
-price_buyout = "¥134,800"
+price_current = "¥129,800"
+price_buyout = "¥129,800"
 source_url = "https://auctions.yahoo.co.jp/jp/auction/f1238866823"
 brand = "Korg"
 category = "Synths, Keyboards"

@@ -4,8 +4,8 @@ description = "Polyphonic analog synthesizer, 1984. 61 keys, six DCO voices, the
 date = 2026-08-10
 
 [extra]
-price_current = "¥205,350"
-price_buyout = "¥205,350"
+price_current = "¥201,270"
+price_buyout = "¥201,270"
 source_url = "https://auctions.yahoo.co.jp/jp/auction/m1234018950"
 brand = "Roland"
 category = "Synths, Keyboards"

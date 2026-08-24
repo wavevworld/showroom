@@ -4,8 +4,8 @@ description = "Monophonic analog synthesizer, 1977. 44 keys, two VCOs, two filte
 date = 2026-08-10
 
 [extra]
-price_current = "¥399,999"
-price_buyout = "¥399,999"
+price_current = "¥340,000"
+price_buyout = "¥340,000"
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z655041696"
 brand = "Yamaha"
 category = "Synths, Keyboards"

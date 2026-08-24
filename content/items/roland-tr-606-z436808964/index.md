@@ -4,8 +4,8 @@ description = "One-owner Drumatix bought new in May 1982 and kept in storage eve
 date = 2026-07-27
 
 [extra]
-price_current = "¥95,000"
-price_buyout = "¥95,000"
+price_current = "¥100,000"
+price_buyout = "¥100,000"
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z436808964"
 brand = "Roland"
 category = "Drum Machines"

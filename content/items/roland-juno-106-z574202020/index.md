@@ -4,8 +4,8 @@ description = "Six DCO voices and the classic Juno chorus, 61 keys. Every key an
 date = 2026-07-28
 
 [extra]
-price_current = "¥168,700"
-price_buyout = "¥168,700"
+price_current = "¥167,800"
+price_buyout = "¥167,800"
 source_url = "https://paypayfleamarket.yahoo.co.jp/item/z574202020"
 brand = "Roland"
 category = "Synths, Keyboards"
